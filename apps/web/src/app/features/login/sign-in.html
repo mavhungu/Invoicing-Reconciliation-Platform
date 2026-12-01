@@ -1,22 +1,74 @@
 <main class="sign-in-page">
   <section class="brand-panel" aria-labelledby="brand-name">
+    <div class="brand-topline">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <p class="brand-name" id="brand-name">RonewaPay</p>
+    </div>
+    <svg
+      class="cityscape"
+      viewBox="0 0 900 1100"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <linearGradient id="city-sky" x1="0" y1="0" x2="0.8" y2="1">
+          <stop offset="0" stop-color="#173a4a" />
+          <stop offset="0.55" stop-color="#31505a" />
+          <stop offset="1" stop-color="#d08a58" />
+        </linearGradient>
+        <linearGradient id="city-shade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#08131c" stop-opacity="0.05" />
+          <stop offset="1" stop-color="#05090e" stop-opacity="0.92" />
+        </linearGradient>
+        <pattern id="window-grid" width="32" height="38" patternUnits="userSpaceOnUse">
+          <rect x="7" y="8" width="10" height="16" fill="#e9b27b" opacity="0.62" />
+          <rect x="21" y="8" width="5" height="16" fill="#b9d1d1" opacity="0.35" />
+        </pattern>
+      </defs>
+      <rect width="900" height="1100" fill="url(#city-sky)" />
+      <circle cx="640" cy="215" r="95" fill="#f3a56e" opacity="0.55" />
+      <path d="M0 530 130 450 250 500 390 390 520 470 700 350 900 465V1100H0Z" fill="#233943" />
+      <path d="M-20 440h170v660H-20z" fill="#152a35" />
+      <path d="M0 465h145v635H0z" fill="url(#window-grid)" opacity="0.75" />
+      <path d="M155 335h170v765H155z" fill="#18313d" />
+      <path d="M165 355h150v745H165z" fill="url(#window-grid)" opacity="0.85" />
+      <path d="M340 220h205v880H340z" fill="#102630" />
+      <path d="M354 245h177v855H354z" fill="url(#window-grid)" opacity="0.9" />
+      <path d="M555 385h135v715H555z" fill="#1c343d" />
+      <path d="M566 405h113v695H566z" fill="url(#window-grid)" opacity="0.75" />
+      <path d="M700 290h220v810H700z" fill="#142a35" />
+      <path d="M714 312h192v788H714z" fill="url(#window-grid)" opacity="0.82" />
+      <path d="M0 765 170 700l122 44 185-112 160 76 150-105 113 30v467H0z" fill="#101d26" />
+      <path d="M0 0h900v1100H0z" fill="url(#city-shade)" />
+    </svg>
     <div class="brand-copy">
-      <p class="brand-name" id="brand-name">RonewaPAy</p>
-      <h1>Invoicing and bank reconciliation for South African businesses</h1>
+      <p class="brand-eyebrow">FINANCE, IN FOCUS</p>
+      <h1>Bring every invoice and payment into focus.</h1>
       <p class="brand-description">
-        Send invoices, import bank statements, and let matching do the first
-        pass.
+        Invoicing and bank reconciliation, designed for South African businesses.
       </p>
     </div>
+    <p class="brand-quote">“Clarity in every transaction.”</p>
   </section>
 
-  <section class="form-panel" aria-label="Sign in">
+  <section class="form-panel" aria-label="Account access">
     <form
       class="sign-in-card"
       #signInForm="ngForm"
       (ngSubmit)="onSubmit(signInForm)"
     >
-      <h2>{{ mode() === 'login' ? 'Sign in' : 'Create your account' }}</h2>
+      <div class="form-heading">
+        <p class="form-eyebrow">WELCOME TO RONEWAPAY</p>
+        <h2>{{ mode() === 'login' ? 'Welcome back' : 'Create an account' }}</h2>
+        <p class="form-subtitle">
+          {{
+            mode() === 'login'
+              ? 'Sign in to continue to your organisation.'
+              : 'Get started with invoicing and reconciliation.'
+          }}
+        </p>
+      </div>
 
       @if (mode() === 'register') {
         <div class="field">
@@ -72,8 +124,14 @@
           required
           [minlength]="mode() === 'register' ? 12 : 1"
           maxlength="128"
+          [attr.aria-describedby]="mode() === 'register' ? 'password-hint' : null"
           ngModel
         />
+        @if (mode() === 'register') {
+          <p class="field-hint" id="password-hint">
+            Use at least 12 characters.
+          </p>
+        }
       </div>
 
       <button class="submit-button" type="submit" [disabled]="busy()">

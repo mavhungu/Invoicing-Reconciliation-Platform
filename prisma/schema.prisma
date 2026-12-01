@@ -14,14 +14,32 @@ enum AccountRole {
   viewer
 }
 
+enum InvoiceStatus {
+  DRAFT
+  SENT
+  PARTIALLY_PAID
+  PAID
+  OVERDUE
+  VOID
+}
+
 model Tenant {
-  id            String         @id @default(uuid()) @db.Uuid
-  name          String
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @updatedAt
-  memberships   Membership[]
-  auditLogs     AuditLog[]
-  refreshTokens RefreshToken[]
+  id             String          @id @default(uuid()) @db.Uuid
+  name           String
+  taxNumber      String?
+  address        Json?           @db.JsonB
+  bankDetails    Json?           @db.JsonB
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  memberships    Membership[]
+  auditLogs      AuditLog[]
+  refreshTokens  RefreshToken[]
+  customers      Customer[]
+  invoices       Invoice[]
+  invoiceCounter InvoiceCounter?
+  invoiceLines   InvoiceLine[]
+  payments           Payment[]
+  paymentAllocations PaymentAllocation[]
 }
 
 model User {
@@ -82,4 +100,139 @@ model RefreshToken {
 
   @@index([userId, expiresAt])
   @@index([familyId, revokedAt])
+}
+
+model Customer {
+  id             String    @id @default(uuid()) @db.Uuid
+  tenantId       String    @db.Uuid
+  name           String
+  email          String?
+  phone          String?
+  taxNumber      String?
+  billingAddress Json?     @db.JsonB
+  payerNames     String[]  @default([])
+  notes          String?
+  archivedAt     DateTime? @db.Timestamptz(3)
+  createdAt      DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @db.Timestamptz(3)
+  tenant         Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  invoices       Invoice[]
+  payments       Payment[]
+
+  @@unique([tenantId, id])
+  @@index([tenantId, archivedAt, name])
+  @@index([tenantId, email])
+}
+
+model InvoiceCounter {
+  tenantId   String   @id @db.Uuid
+  lastNumber Int      @default(0)
+  updatedAt  DateTime @updatedAt @db.Timestamptz(3)
+  tenant     Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+}
+
+model Invoice {
+  id                 String        @id @default(uuid()) @db.Uuid
+  tenantId           String        @db.Uuid
+  customerId         String        @db.Uuid
+  invoiceNumber      String
+  currency           String        @db.VarChar(3)
+  status             InvoiceStatus @default(DRAFT)
+  issueDate          DateTime      @default(now()) @db.Date
+  dueDate            DateTime      @db.Date
+  subtotalCents      Int
+  discountTotalCents Int
+  vatTotalCents      Int
+  totalCents         Int
+  outstandingCents   Int
+  notes              String?
+  sentAt             DateTime?     @db.Timestamptz(3)
+  voidedAt           DateTime?     @db.Timestamptz(3)
+  createdAt          DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime      @updatedAt @db.Timestamptz(3)
+  tenant             Tenant        @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  customer           Customer      @relation(fields: [tenantId, customerId], references: [tenantId, id], onDelete: Restrict)
+  lines              InvoiceLine[]
+  paymentAllocations PaymentAllocation[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, invoiceNumber])
+  @@index([tenantId, status, dueDate])
+  @@index([tenantId, customerId, issueDate])
+}
+
+model InvoiceLine {
+  id                 String   @id @default(uuid()) @db.Uuid
+  tenantId           String   @db.Uuid
+  invoiceId          String   @db.Uuid
+  description        String
+  quantityMilli      Int
+  unitPriceCents     Int
+  discountCents      Int      @default(0)
+  vatRateBasisPoints Int
+  subtotalCents      Int
+  vatCents           Int
+  totalCents         Int
+  position           Int
+  createdAt          DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime @updatedAt @db.Timestamptz(3)
+  tenant             Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  invoice            Invoice  @relation(fields: [tenantId, invoiceId], references: [tenantId, id], onDelete: Restrict)
+
+  @@index([tenantId, invoiceId, position])
+}
+
+enum PaymentStatus {
+  ACTIVE
+  REVERSED
+}
+
+enum PaymentSource {
+  MANUAL
+  BANK_IMPORT
+  RECONCILIATION
+}
+
+model Payment {
+  id              String              @id @default(uuid()) @db.Uuid
+  tenantId        String              @db.Uuid
+  customerId      String?             @db.Uuid
+  amountCents     Int
+  currency        String              @db.VarChar(3)
+  paymentDate     DateTime            @db.Date
+  reference       String?
+  notes           String?
+  source          PaymentSource       @default(MANUAL)
+  status          PaymentStatus       @default(ACTIVE)
+  reversedAt      DateTime?           @db.Timestamptz(3)
+  reversalReason  String?
+  createdAt       DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime            @updatedAt @db.Timestamptz(3)
+
+  tenant          Tenant              @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  customer        Customer?           @relation(fields: [tenantId, customerId], references: [tenantId, id], onDelete: Restrict)
+  allocations     PaymentAllocation[]
+
+  @@unique([tenantId, id])
+  @@index([tenantId, paymentDate])
+  @@index([tenantId, customerId])
+  @@index([tenantId, status])
+}
+
+model PaymentAllocation {
+  id              String    @id @default(uuid()) @db.Uuid
+  tenantId        String    @db.Uuid
+  paymentId       String    @db.Uuid
+  invoiceId       String    @db.Uuid
+  amountCents     Int
+  createdAt       DateTime  @default(now()) @db.Timestamptz(3)
+  reversedAt      DateTime? @db.Timestamptz(3)
+  reversalReason  String?
+
+  tenant          Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  payment         Payment   @relation(fields: [tenantId, paymentId], references: [tenantId, id], onDelete: Restrict)
+  invoice         Invoice   @relation(fields: [tenantId, invoiceId], references: [tenantId, id], onDelete: Restrict)
+
+  @@index([tenantId, paymentId])
+  @@index([tenantId, invoiceId])
 }

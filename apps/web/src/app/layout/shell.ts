@@ -1,8 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, HostListener, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AccountRole } from '@invoice-reconciliation-platform/shared';
+import { LucideMenu, LucideX } from '@lucide/angular';
 import { AuthService } from '../core/auth/auth.service';
 import { TenantService } from '../core/tenant/tenant.service';
 import { Icon, IconName } from '../shared/icon';
@@ -16,7 +17,7 @@ interface NavigationItem {
 
 @Component({
   selector: 'app-shell',
-  imports: [FormsModule, RouterLink, RouterLinkActive, RouterOutlet, Icon],
+  imports: [FormsModule, RouterLink, RouterLinkActive, RouterOutlet, Icon, LucideMenu, LucideX],
   templateUrl: './shell.html',
   styleUrl: './shell.css',
 })
@@ -25,12 +26,14 @@ export class Shell {
   private readonly router = inject(Router);
   protected readonly tenant = inject(TenantService);
   protected readonly busy = signal(false);
+  protected readonly mobileMenuOpen = signal(false);
   protected readonly message = signal('');
   protected readonly displayName = computed(
     () => this.auth.currentUser()?.displayName || this.auth.currentUser()?.email || 'Account',
   );
   protected readonly navigationItems: NavigationItem[] = [
     { label: 'Dashboard', path: '/dashboard', icon: 'dashboard', roles: ['owner', 'accountant', 'viewer'] },
+    { label: 'Customers', path: '/customers', icon: 'customers', roles: ['owner', 'accountant', 'viewer'] },
     { label: 'Invoices', path: '/invoices', icon: 'invoices', roles: ['owner', 'accountant', 'viewer'] },
     { label: 'Reconciliation', path: '/reconciliation', icon: 'reconciliation', roles: ['owner', 'accountant', 'viewer'] },
     { label: 'Settings', path: '/settings', icon: 'settings', roles: ['owner'] },
@@ -39,6 +42,19 @@ export class Shell {
     const role = this.tenant.activeRole();
     return this.navigationItems.filter((item) => role && item.roles.includes(role));
   });
+
+  protected toggleMobileMenu(): void {
+    this.mobileMenuOpen.update((open) => !open);
+  }
+
+  protected closeMobileMenu(): void {
+    this.mobileMenuOpen.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  protected onEscape(): void {
+    this.closeMobileMenu();
+  }
 
   protected onTenantChange(tenantId: string): void {
     if (!tenantId || tenantId === this.tenant.activeTenantId() || this.busy()) {

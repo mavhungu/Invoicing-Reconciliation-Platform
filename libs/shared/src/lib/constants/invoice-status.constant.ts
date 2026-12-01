@@ -1,9 +1,10 @@
 export const INVOICE_STATUSES = [
-  'draft',
-  'issued',
-  'partially_paid',
-  'paid',
-  'void',
+  'DRAFT',
+  'SENT',
+  'PARTIALLY_PAID',
+  'PAID',
+  'OVERDUE',
+  'VOID',
 ] as const;
 
 export type InvoiceStatus = (typeof INVOICE_STATUSES)[number];

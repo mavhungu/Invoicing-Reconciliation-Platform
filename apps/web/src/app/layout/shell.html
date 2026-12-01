@@ -1,33 +1,79 @@
 <div class="app-shell">
-  <aside class="sidebar" aria-label="Main navigation">
-    <a class="brand" routerLink="/dashboard">RonewaPAy</a>
-
-    <label class="tenant-label" for="tenant-select">Organisation</label>
-    <select
-      id="tenant-select"
-      [disabled]="tenant.memberships().length === 0 || busy()"
-      [ngModel]="tenant.activeTenantId()"
-      (ngModelChange)="onTenantChange($event)"
+  <header class="mobile-topbar">
+    <button
+      class="mobile-menu-toggle"
+      type="button"
+      aria-label="Open navigation"
+      aria-controls="main-navigation"
+      [attr.aria-expanded]="mobileMenuOpen()"
+      (click)="toggleMobileMenu()"
     >
-      @if (tenant.memberships().length === 0) {
-        <option [ngValue]="null">No organisation selected</option>
-      } @else {
-        @for (membership of tenant.memberships(); track membership.tenantId) {
-          <option [ngValue]="membership.tenantId">{{ membership.tenantName }}</option>
+      <svg lucideMenu size="23" aria-hidden="true" />
+    </button>
+    <a class="mobile-brand" routerLink="/dashboard">RonewaPay</a>
+  </header>
+
+  @if (mobileMenuOpen()) {
+    <button
+      class="mobile-backdrop"
+      type="button"
+      aria-label="Close navigation"
+      (click)="closeMobileMenu()"
+    ></button>
+  }
+
+  <aside class="sidebar" [class.sidebar-open]="mobileMenuOpen()" aria-label="Main navigation">
+    <div class="drawer-header">
+      <a class="brand" routerLink="/dashboard" (click)="closeMobileMenu()">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>RonewaPay</span>
+      </a>
+      <button
+        class="drawer-close"
+        type="button"
+        aria-label="Close navigation"
+        (click)="closeMobileMenu()"
+      >
+        <svg lucideX size="24" aria-hidden="true" />
+      </button>
+    </div>
+    <a class="brand desktop-brand" routerLink="/dashboard">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>RonewaPay</span>
+    </a>
+
+    <div class="workspace-picker">
+      <label class="tenant-label" for="tenant-select">Workspace</label>
+      <select
+        id="tenant-select"
+        [disabled]="tenant.memberships().length === 0 || busy()"
+        [ngModel]="tenant.activeTenantId()"
+        (ngModelChange)="onTenantChange($event)"
+      >
+        @if (tenant.memberships().length === 0) {
+          <option [ngValue]="null">No organisation selected</option>
+        } @else {
+          @for (membership of tenant.memberships(); track membership.tenantId) {
+            <option [ngValue]="membership.tenantId">{{ membership.tenantName }}</option>
+          }
         }
-      }
-    </select>
+      </select>
+      <span class="mobile-workspace-meta">
+        {{ tenant.activeRole() || 'No role' }} · switch organisation
+      </span>
+    </div>
     @if (message()) {
       <p class="form-message" role="alert">{{ message() }}</p>
     }
 
-    <nav class="navigation">
+    <nav id="main-navigation" class="navigation">
       @for (item of visibleNavigationItems(); track item.path) {
         <a
           class="navigation-link"
           [routerLink]="item.path"
+          (click)="closeMobileMenu()"
           routerLinkActive="active"
-          [routerLinkActiveOptions]="{ exact: true }"
+          [routerLinkActiveOptions]="{ exact: item.path === '/dashboard' }"
         >
           <app-icon [name]="item.icon" />
           <span>{{ item.label }}</span>
@@ -36,6 +82,7 @@
     </nav>
 
     <div class="account">
+      <span class="account-avatar" aria-hidden="true">{{ displayName().slice(0, 1).toUpperCase() }}</span>
       <div class="account-copy">
         <span class="account-name">{{ displayName() }}</span>
         <span class="account-role">{{ tenant.activeRole() || 'No role' }}</span>
@@ -48,6 +95,7 @@
         (click)="signOut()"
       >
         <app-icon name="logout" />
+        <span>Sign out</span>
       </button>
     </div>
   </aside>

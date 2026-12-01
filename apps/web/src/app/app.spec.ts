@@ -11,7 +11,7 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  it('renders the Ledgerline sign-in page', async () => {
+  it('renders the RonewaPay sign-in page', async () => {
     const router = TestBed.inject(Router);
     const fixture = TestBed.createComponent(App);
     await router.navigateByUrl('/sign-in');
@@ -20,9 +20,9 @@ describe('App', () => {
 
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Invoicing and bank reconciliation',
+      'Bring every invoice and payment into focus.',
     );
-    expect(compiled.querySelector('h2')?.textContent).toBe('Sign in');
+    expect(compiled.querySelector('h2')?.textContent).toBe('Welcome back');
     expect(compiled.querySelector('input[type="email"]')).not.toBeNull();
     expect(compiled.querySelector('input[type="password"]')).not.toBeNull();
   });

@@ -1,0 +1,64 @@
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Invoicing</p>
+    <h1>Invoices</h1>
+    <p class="subtitle">Create, track, and manage customer invoices.</p>
+  </div>
+  @if (canManage()) {
+    <a class="primary-button" routerLink="/invoices/new">
+      <svg lucidePlus size="16" />
+      New invoice
+    </a>
+  }
+</header>
+
+@if (message()) {
+  <p class="message" role="alert">{{ message() }}</p>
+}
+
+<section class="panel" aria-label="Invoices">
+  @if (loading()) {
+    <p class="empty-state">Loading invoices...</p>
+  } @else if (invoices().length === 0) {
+    <div class="empty-state">
+      <span class="empty-icon"><svg lucideFileText size="23" /></span>
+      <strong>No invoices yet</strong>
+      <p>Create an invoice to start tracking what customers owe.</p>
+      @if (canManage()) {
+        <a class="primary-button" routerLink="/invoices/new">
+          <svg lucidePlus size="16" />
+          Create your first invoice
+        </a>
+      }
+    </div>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Invoice</th>
+            <th>Customer</th>
+            <th>Issue date</th>
+            <th>Due date</th>
+            <th>Status</th>
+            <th class="amount">Total</th>
+            <th class="amount">Outstanding</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (invoice of invoices(); track invoice.id) {
+            <tr>
+              <td data-label="Invoice"><a [routerLink]="['/invoices', invoice.id]">{{ invoice.invoiceNumber }}</a></td>
+              <td data-label="Customer">{{ invoice.customer.name }}</td>
+              <td data-label="Issue date">{{ invoice.issueDate | date: 'mediumDate' : 'UTC' }}</td>
+              <td data-label="Due date">{{ invoice.dueDate | date: 'mediumDate' : 'UTC' }}</td>
+              <td data-label="Status"><span class="status" [attr.data-status]="invoice.status">{{ statusLabel(invoice.status) }}</span></td>
+              <td class="amount" data-label="Total">{{ money(invoice.totalCents) | currency: invoice.currency }}</td>
+              <td class="amount" data-label="Outstanding">{{ money(invoice.outstandingCents) | currency: invoice.currency }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

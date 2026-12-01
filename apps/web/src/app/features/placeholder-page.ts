@@ -18,17 +18,19 @@ import { Placeholder } from '../shared/placeholder';
     }
 
     .eyebrow {
-      margin: 0 0 8px;
+      margin: 0 0 9px;
       color: var(--color-brand);
-      font-size: 13px;
-      font-weight: 650;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
     }
 
     h1 {
       margin: 0;
       color: var(--color-text);
-      font-size: 32px;
+      font-size: clamp(28px, 4vw, 34px);
+      letter-spacing: -1.1px;
     }
   `,
 })

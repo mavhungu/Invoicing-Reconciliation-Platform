@@ -1,0 +1,148 @@
+<header class="page-header">
+  <div>
+    <a class="back-link" routerLink="/invoices">
+      <svg lucideArrowLeft size="15" />
+      Invoices
+    </a>
+    <div class="title-row">
+      <h1>{{ editingId() ? 'Edit invoice' : 'New invoice' }}</h1>
+      <span class="status-badge">Draft</span>
+    </div>
+    <p class="subtitle">Create an invoice for a customer.</p>
+  </div>
+</header>
+
+@if (message()) {
+  <p class="message" role="alert">{{ message() }}</p>
+}
+@if (loadingInvoice()) {
+  <p class="empty-state">Loading draft invoice...</p>
+}
+
+<form class="editor-layout" [formGroup]="form" (ngSubmit)="save()">
+  <section class="panel invoice-form">
+    <div class="form-grid">
+      <label>
+        Customer
+        <input
+          type="search"
+          aria-label="Search customers"
+          placeholder="Search customers"
+          [value]="customerSearch()"
+          (input)="onCustomerSearch($event)"
+        />
+        <select formControlName="customerId" required>
+          <option value="">Select a customer</option>
+          @for (customer of customers(); track customer.id) {
+            <option [value]="customer.id">{{ customer.name }}</option>
+          }
+        </select>
+        @if (loadingCustomers()) {
+          <small>Loading customers...</small>
+        }
+      </label>
+      <label>
+        Issue date
+        <input type="date" [value]="issueDate()" disabled />
+      </label>
+      <label>
+        Due date
+        <input type="date" formControlName="dueDate" required />
+      </label>
+      <label>
+        Currency
+        <select formControlName="currency">
+          <option value="ZAR">South African rand (ZAR)</option>
+          <option value="USD">US dollar (USD)</option>
+          <option value="EUR">Euro (EUR)</option>
+          <option value="GBP">Pound sterling (GBP)</option>
+        </select>
+      </label>
+      <label class="notes-field">
+        Notes
+        <textarea rows="2" formControlName="notes"></textarea>
+      </label>
+    </div>
+
+    <div class="line-header">
+      <h2>Line items</h2>
+      <button class="secondary-button" type="button" (click)="addLine()">
+        <svg lucidePlus size="16" />
+        Add line
+      </button>
+    </div>
+
+    <div class="line-list" formArrayName="lines">
+      @for (line of lines.controls; track $index; let i = $index) {
+        <div class="line-row" [formGroupName]="i">
+          <label class="description-field">
+            Description
+            <input formControlName="description" maxlength="500" required />
+          </label>
+          <label>
+            Quantity
+            <input formControlName="quantity" inputmode="decimal" required />
+          </label>
+          <label>
+            Unit price
+            <input formControlName="unitPrice" inputmode="decimal" required />
+          </label>
+          <label>
+            Discount
+            <input formControlName="discount" inputmode="decimal" />
+          </label>
+          <label>
+            VAT %
+            <input formControlName="vatRate" inputmode="decimal" required />
+          </label>
+          <button
+            class="remove-button"
+            type="button"
+            [disabled]="lines.length <= 1"
+            [attr.aria-label]="'Remove line ' + (i + 1)"
+            (click)="removeLine(i)"
+          >
+            <svg lucideTrash size="15" />
+            Remove
+          </button>
+        </div>
+      }
+    </div>
+    @if (calculationError()) {
+      <p class="message" role="alert">{{ calculationError() }}</p>
+    }
+  </section>
+
+  <aside class="panel totals-panel" aria-label="Invoice totals">
+    <h2>Summary</h2>
+    @if (totals(); as total) {
+      <div class="total-row">
+        <span>Subtotal</span>
+        <strong>{{ formatCents(total.subtotalCents) | currency: form.controls.currency.value }}</strong>
+      </div>
+      <div class="total-row">
+        <span>Discount</span>
+        <strong>{{ formatCents(total.discountTotalCents) | currency: form.controls.currency.value }}</strong>
+      </div>
+      <div class="total-row">
+        <span>VAT</span>
+        <strong>{{ formatCents(total.vatTotalCents) | currency: form.controls.currency.value }}</strong>
+      </div>
+      <div class="total-row grand-total">
+        <span>Total due</span>
+        <strong>{{ formatCents(total.totalCents) | currency: form.controls.currency.value }}</strong>
+      </div>
+      <div class="vat-preview">
+        <span>VAT preview</span>
+        <span class="live-badge">Live</span>
+      </div>
+      <p class="help-text">Recalculated per line as you type.</p>
+    } @else {
+      <p class="help-text">Complete valid line items to calculate totals.</p>
+    }
+    <button class="primary-button" type="submit" [disabled]="saving() || loadingInvoice() || form.invalid">
+      {{ saving() ? 'Saving...' : editingId() ? 'Save changes' : 'Save draft' }}
+    </button>
+    <a class="cancel-link" routerLink="/invoices">Cancel</a>
+  </aside>
+</form>

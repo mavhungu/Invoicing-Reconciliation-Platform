@@ -203,7 +203,7 @@ Each phase has **tasks**, **deliverables**, and an **exit checklist**. Do not st
 
 **Tasks**
 - [ ] Install the latest stable Node.js (LTS), package manager, PostgreSQL and Redis (local installs, or managed free-tier instances)
-- [ ] Create the Git repository and decide branching strategy
+- [x] Create the Git repository and decide branching strategy
 - [ ] Export real CSV statements from two or three SA banks (redact personal details) and store them under `docs/sample-statements/` (git-ignored if sensitive)
 - [ ] Write down the column names, date formats, and debit/credit conventions of each bank
 - [ ] Record exact framework versions in the [Version Log](#12-version-log)
@@ -221,17 +221,17 @@ Each phase has **tasks**, **deliverables**, and an **exit checklist**. Do not st
 **Focus:** monorepo, infrastructure, auth, tenancy, audit.
 
 **Tasks**
-- [ ] Scaffold monorepo with `apps/api`, `apps/web`, `libs/shared`
+- [x] Scaffold monorepo with `apps/api`, `apps/web`, `libs/shared`
 - [ ] Local services: PostgreSQL and Redis running (local install or managed instance); dev email via Ethereal/Mailtrap
 - [ ] Root scripts to start the API, web app and workers, plus a documented setup section in this README
-- [ ] Prisma schema for `tenants`, `users`, `memberships`, `audit_logs`; first migration
-- [ ] Auth module: register, login, JWT + refresh tokens, password hashing, guards
-- [ ] Tenant context: request-scoped tenant resolution from active membership
-- [ ] Role-based access control (owner, accountant, viewer)
-- [ ] Postgres RLS policies on tenant-owned tables; Prisma transaction wrapper that sets `app.tenant_id`
-- [ ] Audit module with append-only writes
-- [ ] GitHub Actions CI: install, lint, test, build
-- [ ] Angular shell: login, tenant switcher, authenticated layout, route guards
+- [x] Prisma schema for `tenants`, `users`, `memberships`, `audit_logs`; first migration
+- [x] Auth module: register, login, JWT + refresh tokens, password hashing, guards
+- [x] Tenant context: request-scoped tenant resolution from active membership
+- [x] Role-based access control (owner, accountant, viewer)
+- [x] Postgres RLS policies on tenant-owned tables; Prisma transaction wrapper that sets `app.tenant_id`
+- [x] Audit module with append-only writes
+- [x] GitHub Actions CI: install, lint, test, build
+- [x] Angular shell: login, tenant switcher, authenticated layout, route guards
 
 **Deliverables:** the stack runs locally with documented scripts; a user can register, log in and select a tenant.
 
@@ -248,19 +248,19 @@ Each phase has **tasks**, **deliverables**, and an **exit checklist**. Do not st
 **Focus:** the core invoicing domain.
 
 **Tasks**
-- [ ] Customers CRUD (tenant-scoped, soft-archive instead of delete)
-- [ ] Invoices with lines, quantity, unit price, discount, configurable VAT
+- [x] Customers CRUD (tenant-scoped, soft-archive instead of delete)
+- [x] Invoices with lines, quantity, unit price, discount, configurable VAT
 - [ ] Invoice status lifecycle: draft → sent → partially paid → paid → overdue → void
-- [ ] Sequential per-tenant invoice numbering in a transaction
-- [ ] Decimal-safe totals calculation in a single shared function, with unit tests
-- [ ] PDF generation and download
+- [x] Sequential per-tenant invoice numbering in a transaction
+- [x] Decimal-safe totals calculation in a single shared function, with unit tests
+- [x] PDF generation and download
 - [ ] Send invoice by email with PDF attached
-- [ ] Angular: customer list/form, invoice list, invoice editor, invoice detail with status
+- [x] Angular: customer list/form, invoice list, invoice editor, invoice detail with status
 
 **Deliverables:** a user can create, send, and download an invoice.
 
 **Exit checklist**
-- [ ] Totals and VAT tests pass, including rounding edge cases
+- [x] Totals and VAT tests pass, including rounding edge cases
 - [ ] Invoice numbers never duplicate under concurrent creation (test it)
 - [ ] Voiding creates an audit entry and never deletes data
 
@@ -416,9 +416,9 @@ Record the exact versions in use at project start (use the latest stable of each
 
 | Phase | Status | Started | Completed |
 |---|---|---|---|
-| 0. Preparation | ☐ | | |
-| 1. Foundation | ☐ | | |
-| 2. Customers and Invoices | ☐ | | |
+| 0. Preparation | In progress | | |
+| 1. Foundation | In progress | | |
+| 2. Customers and Invoices | In progress | 2026-11-06 | |
 | 3. Payments and Automation | ☐ | | |
 | 4. Statement Import | ☐ | | |
 | 5. Reconciliation Engine | ☐ | | |

@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2026-11-06T12:15:00Z",
+  "generatedOnPlatform": "win32",
+  "projectType": "webapp",
+  "setup": [],
+  "assertions": [
+    {
+      "name": "prisma-schema-valid",
+      "kind": "process",
+      "command": "npm",
+      "args": ["run", "db:validate"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 120
+    },
+    {
+      "name": "tests-pass",
+      "kind": "process",
+      "command": "npx",
+      "args": [
+        "nx",
+        "run-many",
+        "-t",
+        "test",
+        "-p",
+        "api",
+        "web",
+        "shared",
+        "--parallel=1",
+        "--skip-nx-cache",
+        "--output-style=static"
+      ],
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 600
+    },
+    {
+      "name": "api-lint",
+      "kind": "process",
+      "command": "npx",
+      "args": ["nx", "lint", "api", "--skip-nx-cache", "--output-style=static"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 180
+    },
+    {
+      "name": "web-lint",
+      "kind": "process",
+      "command": "npx",
+      "args": ["nx", "lint", "web", "--skip-nx-cache", "--output-style=static"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 180
+    },
+    {
+      "name": "api-build",
+      "kind": "process",
+      "command": "npx",
+      "args": ["nx", "build", "api", "--skip-nx-cache", "--output-style=static"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 240
+    },
+    {
+      "name": "web-build",
+      "kind": "process",
+      "command": "npx",
+      "args": ["nx", "build", "web", "--skip-nx-cache", "--output-style=static"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 240
+    },
+    {
+      "name": "api-root-200",
+      "kind": "http-probe",
+      "startCommand": "node",
+      "startArgs": ["dist/apps/api/main.js"],
+      "url": "http://localhost:3000/api",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 60
+    },
+    {
+      "name": "invoices-requires-auth",
+      "kind": "http-probe",
+      "startCommand": "node",
+      "startArgs": ["dist/apps/api/main.js"],
+      "url": "http://localhost:3000/api/invoices",
+      "verificationMethod": "http-status",
+      "expected": "401",
+      "timeoutSeconds": 60
+    },
+    {
+      "name": "web-sign-in-200",
+      "kind": "http-probe",
+      "startCommand": "npx",
+      "startArgs": ["nx", "serve", "web", "--port=4202", "--output-style=static"],
+      "url": "http://localhost:4202/sign-in",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 120
+    }
+  ]
+}

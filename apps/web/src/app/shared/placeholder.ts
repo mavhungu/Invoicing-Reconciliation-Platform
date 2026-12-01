@@ -10,21 +10,24 @@ import { Component, input } from '@angular/core';
   `,
   styles: `
     .placeholder {
-      padding: 28px;
-      border: 1px dashed var(--color-border);
-      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
       color: var(--color-muted);
       background: var(--color-surface);
+      box-shadow: 0 2px 8px rgb(20 30 40 / 3%);
     }
 
     h2 {
-      margin: 0 0 8px;
+      margin: 0 0 7px;
       color: var(--color-text);
-      font-size: 18px;
+      font-size: 15px;
     }
 
     p {
       margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
     }
   `,
 })

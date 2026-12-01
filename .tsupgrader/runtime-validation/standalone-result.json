@@ -1,0 +1,264 @@
+{
+  "planHash": "8e5e902d2e3732af02f03c2e8cfe9651a6102bf2032674accf74356898977760",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-11-06T12:08:00.5009647Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "prisma-schema-valid",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm notice run @invoice-reconciliation-platform/source@0.0.0 db:validate\r\nnpm notice run prisma validate\r\nLoaded Prisma config from prisma.config.ts.\r\n\r\nPrisma schema loaded from prisma\\schema.prisma.\r\nThe schema at prisma\\schema.prisma is valid \uD83D\uDE80\r\n",
+        "durationMs": 9580
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm notice run @invoice-reconciliation-platform/source@0.0.0 npx\r\nnpm notice run nx run-many -t test -p api web shared --parallel=1 --skip-nx-cache --output-style=static\r\n\r\n\u001B[7m\u001B[1m\u001B[36m NX \u001B[39m\u001B[22m\u001B[27m  \u001B[36mRunning target \u001B[1mtest\u001B[22m for 3 projects:\u001B[39m\r\n\r\n\u001B[2m-\u001B[22m api\r\n\u001B[2m-\u001B[22m web\r\n\u001B[2m-\u001B[22m shared\r\n\r\n\u001B[2m\u001B[36m\u001B[39m\u001B[22m\r\n\r\n\u001B[2m\u003E \u001B[22m\u001B[2mnx run\u001B[22m shared:test\r\n\r\n\u001B[2m\u003E \u001B[22mjest --config jest.config.ts --runInBand\r\n\r\n(node:23200) Warning: Failed to load the ES module: D:\\Projects\\Nx_Projects\\InvoiceReconciliationPlatform\\libs\\shared\\jest.config.ts. Make sure to set \u0022type\u0022: \u0022module\u0022 in the nearest package.json file or use the .mjs extension.\r\n(Use \u0060node --trace-warnings ...\u0060 to show where the warning was created)\r\n\r\n\u001B[1mTest Suites: \u001B[22m\u001B[1m\u001B[32m2 passed\u001B[39m\u001B[22m, 2 total\r\n\u001B[1mTests:       \u001B[22m\u001B[1m\u001B[32m7 passed\u001B[39m\u001B[22m, 7 total\r\n\u001B[1mSnapshots:   \u001B[22m0 total\r\n\u001B[1mTime:\u001B[22m        1.793 s, estimated 6 s\r\n\u001B[2mRan all test suites\u001B[22m\u001B[2m.\u001B[22m\r\n\r\n\u001B[2m\u003E \u001B[22m\u001B[2mnx run\u001B[22m web:test\r\n\r\n\u001B[33m\u003E\u001B[39m Building...\r\n\u001B[32m\u221A\u001B[39m Building...\r\n\u001B[37mApplication bundle generation complete. [3.919 seconds] - 2026-11-06T12:06:17.021Z\r\n\u001B[39m\r\n\r\n\u001B[1m\u001B[30m\u001B[46m RUN \u001B[49m\u001B[39m\u001B[22m \u001B[36mv4.1.12 \u001B[39m\u001B[90mD:/Projects/Nx_Projects/InvoiceReconciliationPlatform\u001B[39m\r\n\r\n\r\n\u001B[2m Test Files \u001B[22m \u001B[1m\u001B[32m2 passed\u001B[39m\u001B[22m\u001B[90m (2)\u001B[39m\r\n\u001B[2m      Tests \u001B[22m \u001B[1m\u001B[32m4 passed\u001B[39m\u001B[22m\u001B[90m (4)\u001B[39m\r\n\u001B[2m   Start at \u001B[22m 14:06:17\r\n\u001B[2m   Duration \u001B[22m 5.48s\u001B[2m (transform 520ms, setup 2.09s, import 676ms, tests 303ms, environment 6.70s)\u001B[22m\r\n\r\n\r\n\u001B[2m\u003E \u001B[22m\u001B[2mnx run\u001B[22m api:test\r\n\r\n\u001B[2m\u003E \u001B[22mjest --config jest.config.ts --runInBand\r\n\r\n\r\n\u001B[1mTest Suites: \u001B[22m\u001B[1m\u001B[32m2 passed\u001B[39m\u001B[22m, 2 total\r\n\u001B[1mTests:       \u001B[22m\u001B[1m\u001B[32m8 passed\u001B[39m\u001B[22m, 8 total\r\n\u001B[1mSnapshots:   \u001B[22m0 total\r\n\u001B[1mTime:\u001B[22m        6.285 s, estimated 13 s\r\n\u001B[2mRan all test suites\u001B[22m\u001B[2m.\u001B[22m\r\n\r\n\u001B[2m\u001B[32m\u001B[39m\u001B[22m\r\n\r\n\u001B[7m\u001B[1m\u001B[32m NX \u001B[39m\u001B[22m\u001B[27m  \u001B[32mSuccessfully ran target \u001B[1mtest\u001B[22m for 3 projects\u001B[39m\r\n\r\n\r\n  Run duration:      24.3s\r\n  Cache:             Skipped (--skip-nx-cache)\r\n  Critical path:     12.5s (1 task)\r\n  Recoverable time:  11.8s (48% of the run)\r\n",
+        "durationMs": 40766,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 4,
+          "testsPassed": 4,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "api-lint",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm notice run @invoice-reconciliation-platform/source@0.0.0 npx\r\nnpm notice run nx lint api --skip-nx-cache --output-style=static\r\n\r\n\u001B[2m\u003E \u001B[22m\u001B[2mnx run\u001B[22m api:lint\r\n\r\n\u001B[2m\u003E \u001B[22meslint .\r\n\r\n\u001B[0m\u001B[0m\r\n\u001B[0m\u001B[4mD:\\Projects\\Nx_Projects\\InvoiceReconciliationPlatform\\apps\\api\\src\\auth\\auth.service.ts\u001B[24m\u001B[0m\r\n\u001B[0m  \u001B[2m215:27\u001B[22m  \u001B[33mwarning\u001B[39m  \u0027_passwordHash\u0027 is assigned a value but never used  \u001B[2m@typescript-eslint/no-unused-vars\u001B[22m\u001B[0m\r\n\u001B[0m\u001B[0m\r\n\u001B[0m\u001B[33m\u001B[1m\u2716 1 problem (0 errors, 1 warning)\u001B[22m\u001B[39m\u001B[0m\r\n\u001B[0m\u001B[33m\u001B[1m\u001B[22m\u001B[39m\u001B[0m\r\n\r\n\u001B[2m\u001B[32m\u001B[39m\u001B[22m\r\n\r\n\u001B[7m\u001B[1m\u001B[32m NX \u001B[39m\u001B[22m\u001B[27m  \u001B[32mSuccessfully ran target \u001B[1mlint\u001B[22m for project api\u001B[39m\r\n\r\n\r\n  Run duration:      7.9s\r\n  Cache:             Skipped (--skip-nx-cache)\r\n  Critical path:     7.8s (1 task)\r\n  Recoverable time:  \u003C1ms\r\n",
+        "durationMs": 13320
+      },
+      {
+        "name": "web-lint",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm notice run @invoice-reconciliation-platform/source@0.0.0 npx\r\nnpm notice run nx lint web --skip-nx-cache --output-style=static\r\n\r\n\u001B[2m\u003E \u001B[22m\u001B[2mnx run\u001B[22m web:lint\r\n\r\n\u001B[2m\u003E \u001B[22meslint .\r\n\r\n\r\n\u001B[2m\u001B[32m\u001B[39m\u001B[22m\r\n\r\n\u001B[7m\u001B[1m\u001B[32m NX \u001B[39m\u001B[22m\u001B[27m  \u001B[32mSuccessfully ran target \u001B[1mlint\u001B[22m for project web\u001B[39m\r\n\r\n\r\n  Run duration:      8.2s\r\n  Cache:             Skipped (--skip-nx-cache)\r\n  Critical path:     8.2s (1 task)\r\n  Recoverable time:  \u003C1ms\r\n",
+        "durationMs": 12691
+      },
+      {
+        "name": "api-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm notice run @invoice-reconciliation-platform/source@0.0.0 npx\r\nnpm notice run nx build api --skip-nx-cache --output-style=static\r\n\r\n\u001B[7m\u001B[1m\u001B[36m NX \u001B[39m\u001B[22m\u001B[27m  \u001B[36mRunning target \u001B[1mbuild\u001B[22m for project api and \u001B[1m1\u001B[22m task it depends on:\u001B[39m\r\n\r\n\u001B[2m\u001B[36m\u001B[39m\u001B[22m\r\n\r\n\u001B[2m\u003E \u001B[22m\u001B[2mnx run\u001B[22m shared:build\r\n\r\nCompiling TypeScript files for project \u0022shared\u0022...\r\nDone compiling TypeScript files for project \u0022shared\u0022.\r\n\r\n\u001B[2m\u003E \u001B[22m\u001B[2mnx run\u001B[22m api:build\r\n\r\n\u001B[2m\u003E \u001B[22mwebpack-cli build\r\n\r\nwebpack compiled \u001B[1m\u001B[32msuccessfully\u001B[39m\u001B[22m (7c7fcf68ea68ccec)\r\n\r\n\u001B[2m\u001B[32m\u001B[39m\u001B[22m\r\n\r\n\u001B[7m\u001B[1m\u001B[32m NX \u001B[39m\u001B[22m\u001B[27m  \u001B[32mSuccessfully ran target \u001B[1mbuild\u001B[22m for project api and \u001B[1m1\u001B[22m task it depends on\u001B[39m\r\n\r\n\r\n\r\n\u001B[7m\u001B[1m\u001B[33m NX \u001B[39m\u001B[22m\u001B[27m  \u001B[33mNx detected a flaky task\u001B[39m\r\n\r\n  shared:build\r\n\r\nFlaky tasks can disrupt your CI pipeline. Automatically retry them with Nx Cloud. Learn more at https://nx.dev/ci/features/flaky-tasks\r\n\r\n  Run duration:      17.3s\r\n  Cache:             Skipped (--skip-nx-cache)\r\n  Critical path:     17.2s (2 tasks)\r\n  Recoverable time:  \u003C1ms\r\n",
+        "durationMs": 21490
+      },
+      {
+        "name": "web-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm notice run @invoice-reconciliation-platform/source@0.0.0 npx\r\nnpm notice run nx build web --skip-nx-cache --output-style=static\r\n\r\n\u001B[7m\u001B[1m\u001B[36m NX \u001B[39m\u001B[22m\u001B[27m  \u001B[36mRunning target \u001B[1mbuild\u001B[22m for project web and \u001B[1m1\u001B[22m task it depends on:\u001B[39m\r\n\r\n\u001B[2m\u001B[36m\u001B[39m\u001B[22m\r\n\r\n\u001B[2m\u003E \u001B[22m\u001B[2mnx run\u001B[22m shared:build\r\n\r\nCompiling TypeScript files for project \u0022shared\u0022...\r\nDone compiling TypeScript files for project \u0022shared\u0022.\r\n\r\n\u001B[2m\u003E \u001B[22m\u001B[2mnx run\u001B[22m web:build:production\r\n\r\n\u001B[33m\u003E\u001B[39m Building...\r\n\u001B[32m\u221A\u001B[39m Building...\r\n\u001B[37m\u001B[35mBrowser bundles\u001B[37m     \r\n\u001B[1mInitial chunk files\u001B[22m \u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m           \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\u001B[2m | \u001B[22m\u001B[1mEstimated transfer size\u001B[22m\r\n\u001B[32mmain-JEJLXBJX.js\u001B[37m    \u001B[2m | \u001B[22m\u001B[2mmain\u001B[22m            \u001B[2m | \u001B[22m\u001B[36m437.02 kB\u001B[37m\u001B[2m | \u001B[22m              \u001B[36m111.39 kB\u001B[37m\r\n\u001B[32mstyles-V7RQFT4D.css\u001B[37m \u001B[2m | \u001B[22m\u001B[2mstyles\u001B[22m          \u001B[2m | \u001B[22m  \u001B[36m1.17 kB\u001B[37m\u001B[2m | \u001B[22m              \u001B[36m441 bytes\u001B[37m\r\n\r\n\u001B[1m \u001B[22m                   \u001B[2m | \u001B[22m\u001B[1mInitial total\u001B[22m   \u001B[2m | \u001B[22m\u001B[1m438.19 kB\u001B[22m\u001B[2m | \u001B[22m              \u001B[1m111.83 kB\u001B[22m\r\n\r\n\r\n\u001B[35mServer bundles\u001B[37m      \r\n\u001B[1mInitial chunk files\u001B[22m \u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m           \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\r\n\u001B[32mserver.mjs\u001B[37m          \u001B[2m | \u001B[22m\u001B[2mserver\u001B[22m          \u001B[2m | \u001B[22m  \u001B[36m1.45 MB\u001B[37m\u001B[2m | \u001B[22m                       \r\n\u001B[32mmain.server.mjs\u001B[37m     \u001B[2m | \u001B[22m\u001B[2mmain.server\u001B[22m     \u001B[2m | \u001B[22m\u001B[36m484.66 kB\u001B[37m\u001B[2m | \u001B[22m                       \r\n\u001B[32mpolyfills.server.mjs\u001B[37m\u001B[2m | \u001B[22m\u001B[2mpolyfills.server\u001B[22m\u001B[2m | \u001B[22m\u001B[36m237.53 kB\u001B[37m\u001B[2m | \u001B[22m                       \r\n\u001B[32mchunk-C2KJ4ATU.mjs\u001B[37m  \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m               \u001B[2m | \u001B[22m  \u001B[36m1.54 kB\u001B[37m\u001B[2m | \u001B[22m                       \r\n\u001B[32mchunk-KYQQYI4M.mjs\u001B[37m  \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m               \u001B[2m | \u001B[22m  \u001B[36m1.01 kB\u001B[37m\u001B[2m | \u001B[22m                       \r\n\r\n\u001B[1mLazy chunk files\u001B[22m    \u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m           \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\r\n\u001B[32mchunk-RBXOAK24.mjs\u001B[37m  \u001B[2m | \u001B[22m\u001B[2mxhr2\u001B[22m            \u001B[2m | \u001B[22m \u001B[36m12.17 kB\u001B[37m\u001B[2m | \u001B[22m                       \r\n\u001B[32mchunk-XDZ7ZLR6.mjs\u001B[37m  \u001B[2m | \u001B[22m\u001B[2mxhr2\u001B[22m            \u001B[2m | \u001B[22m \u001B[36m12.08 kB\u001B[37m\u001B[2m | \u001B[22m                       \r\n\r\n\u001B[35mPrerendered 0 static routes.\u001B[37m\r\nApplication bundle generation complete. [9.697 seconds] - 2026-11-06T12:07:38.457Z\r\n\u001B[39m\r\n\u001B[1m\u001B[33m\u001B[33m\u25B2 \u001B[43;33m[\u001B[43;30mWARNING\u001B[43;33m]\u001B[0m \u001B[1mangular:styles/component:css;e86a1c105f08d7b9;D:\\Projects\\Nx_Projects\\InvoiceReconciliationPlatform\\apps\\web\\src\\app\\nx-welcome.ts exceeded maximum budget. Budget 4.00 kB was not met by 3.03 kB with a total of 7.03 kB.\u001B[0m\r\n\r\n\u001B[39m\u001B[22m\r\n\u001B[37mOutput location: D:\\Projects\\Nx_Projects\\InvoiceReconciliationPlatform\\dist\\apps\\web\r\n\u001B[39m\r\n\r\n\u001B[2m\u001B[32m\u001B[39m\u001B[22m\r\n\r\n\u001B[7m\u001B[1m\u001B[32m NX \u001B[39m\u001B[22m\u001B[27m  \u001B[32mSuccessfully ran target \u001B[1mbuild\u001B[22m for project web and \u001B[1m1\u001B[22m task it depends on\u001B[39m\r\n\r\n\r\n\r\n\u001B[7m\u001B[1m\u001B[33m NX \u001B[39m\u001B[22m\u001B[27m  \u001B[33mNx detected a flaky task\u001B[39m\r\n\r\n  shared:build\r\n\r\nFlaky tasks can disrupt your CI pipeline. Automatically retry them with Nx Cloud. Learn more at https://nx.dev/ci/features/flaky-tasks\r\n\r\n  Run duration:      15.0s\r\n  Cache:             Skipped (--skip-nx-cache)\r\n  Critical path:     15.0s (2 tasks)\r\n  Recoverable time:  \u003C1ms\r\n",
+        "durationMs": 20156
+      },
+      {
+        "name": "api-root-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n{\u0022message\u0022:\u0022Hello API\u0022}\n--- server output ---\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[NestFactory] \u001B[39m\u001B[32mStarting Nest application...\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[InstanceLoader] \u001B[39m\u001B[32mPrismaModule dependencies initialized\u001B[39m\u001B[38;5;3m \u002B26ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[InstanceLoader] \u001B[39m\u001B[32mJwtModule dependencies initialized\u001B[39m\u001B[38;5;3m \u002B1ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[InstanceLoader] \u001B[39m\u001B[32mAppModule dependencies initialized\u001B[39m\u001B[38;5;3m \u002B1ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[InstanceLoader] \u001B[39m\u001B[32mCustomersModule dependencies initialized\u001B[39m\u001B[38;5;3m \u002B1ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[InstanceLoader] \u001B[39m\u001B[32mInvoicesModule dependencies initialized\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[InstanceLoader] \u001B[39m\u001B[32mAuthModule dependencies initialized\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RoutesResolver] \u001B[39m\u001B[32mAppController {/api}:\u001B[39m\u001B[38;5;3m \u002B8ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api, GET} route\u001B[39m\u001B[38;5;3m \u002B3ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RoutesResolver] \u001B[39m\u001B[32mAuthController {/api/auth}:\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/auth/register, POST} route\u001B[39m\u001B[38;5;3m \u002B2ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/auth/login, POST} route\u001B[39m\u001B[38;5;3m \u002B1ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/auth/refresh, POST} route\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/auth/logout, POST} route\u001B[39m\u001B[38;5;3m \u002B1ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/auth/tenant, POST} route\u001B[39m\u001B[38;5;3m \u002B1ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/auth/me, GET} route\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RoutesResolver] \u001B[39m\u001B[32mCustomersController {/api/customers}:\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/customers, GET} route\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/customers, POST} route\u001B[39m\u001B[38;5;3m \u002B1ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/customers/:id, PATCH} route\u001B[39m\u001B[38;5;3m \u002B2ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/customers/:id/archive, POST} route\u001B[39m\u001B[38;5;3m \u002B1ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RoutesResolver] \u001B[39m\u001B[32mInvoicesController {/api/invoices}:\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/invoices, GET} route\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/invoices/:id, GET} route\u001B[39m\u001B[38;5;3m \u002B1ms\u001B[39m\r\n\u001B[32m[Nest] 22836  - \u001B[39m2026/11/06, 14:07:41 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/invoices, POST} route\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 22836\n\u2026[truncated]",
+        "durationMs": 3156
+      },
+      {
+        "name": "invoices-requires-auth",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 401\n{\u0022message\u0022:\u0022A valid access token is required.\u0022,\u0022error\u0022:\u0022Unauthorized\u0022,\u0022statusCode\u0022:401}\n--- server output ---\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[NestFactory] \u001B[39m\u001B[32mStarting Nest application...\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[InstanceLoader] \u001B[39m\u001B[32mPrismaModule dependencies initialized\u001B[39m\u001B[38;5;3m \u002B20ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[InstanceLoader] \u001B[39m\u001B[32mJwtModule dependencies initialized\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[InstanceLoader] \u001B[39m\u001B[32mAppModule dependencies initialized\u001B[39m\u001B[38;5;3m \u002B1ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[InstanceLoader] \u001B[39m\u001B[32mCustomersModule dependencies initialized\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[InstanceLoader] \u001B[39m\u001B[32mInvoicesModule dependencies initialized\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[InstanceLoader] \u001B[39m\u001B[32mAuthModule dependencies initialized\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RoutesResolver] \u001B[39m\u001B[32mAppController {/api}:\u001B[39m\u001B[38;5;3m \u002B4ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api, GET} route\u001B[39m\u001B[38;5;3m \u002B3ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RoutesResolver] \u001B[39m\u001B[32mAuthController {/api/auth}:\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/auth/register, POST} route\u001B[39m\u001B[38;5;3m \u002B1ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/auth/login, POST} route\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/auth/refresh, POST} route\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/auth/logout, POST} route\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/auth/tenant, POST} route\u001B[39m\u001B[38;5;3m \u002B1ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/auth/me, GET} route\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RoutesResolver] \u001B[39m\u001B[32mCustomersController {/api/customers}:\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/customers, GET} route\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/customers, POST} route\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/customers/:id, PATCH} route\u001B[39m\u001B[38;5;3m \u002B1ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/customers/:id/archive, POST} route\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RoutesResolver] \u001B[39m\u001B[32mInvoicesController {/api/invoices}:\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/invoices, GET} route\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/invoices/:id, GET} route\u001B[39m\u001B[38;5;3m \u002B0ms\u001B[39m\r\n\u001B[32m[Nest] 14200  - \u001B[39m2026/11/06, 14:07:43 \u001B[32m    LOG\u001B[39m \u001B[38;5;3m[RouterExplorer] \u001B[39m\u001B[32mMapped {/api/\n\u2026[truncated]",
+        "durationMs": 2551
+      },
+      {
+        "name": "web-sign-in-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\n  \u003Chead\u003E\n    \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\n    \u003Cmeta charset=\u0022utf-8\u0022/\u003E\n    \u003Cmeta name=\u0022description\u0022 content=\u0022RonewaPay invoicing and bank reconciliation for South African businesses.\u0022/\u003E\n    \u003Ctitle\u003ESign in | RonewaPay\u003C/title\u003E\n    \u003Cbase href=\u0022/\u0022/\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022/\u003E\n    \u003Clink rel=\u0022icon\u0022 type=\u0022image/x-icon\u0022 href=\u0022favicon.ico\u0022/\u003E\n  \u003Clink rel=\u0022stylesheet\u0022 href=\u0022styles.css\u0022\u003E\u003C/head\u003E\n  \u003Cbody ngcm=\u0022\u0022\u003E\n    \u003Capp-root\u003E\u003C/app-root\u003E\n  \u003Cscript src=\u0022main.js\u0022 type=\u0022module\u0022\u003E\u003C/script\u003E\u003C/body\u003E\n\u003C/html\u003E\n\n--- server output ---\nnpm notice run @invoice-reconciliation-platform/source@0.0.0 npx\r\nnpm notice run nx serve web --port=4202 --output-style=static\r\n",
+        "durationMs": 15889
+      }
+    ],
+    "executions": [
+      {
+        "source": "prisma-schema-valid",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "db:validate"
+        ],
+        "cwd": "D:\\Projects\\Nx_Projects\\InvoiceReconciliationPlatform",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npx.CMD",
+        "args": [
+          "nx",
+          "run-many",
+          "-t",
+          "test",
+          "-p",
+          "api",
+          "web",
+          "shared",
+          "--parallel=1",
+          "--skip-nx-cache",
+          "--output-style=static"
+        ],
+        "cwd": "D:\\Projects\\Nx_Projects\\InvoiceReconciliationPlatform",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "api-lint",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npx.CMD",
+        "args": [
+          "nx",
+          "lint",
+          "api",
+          "--skip-nx-cache",
+          "--output-style=static"
+        ],
+        "cwd": "D:\\Projects\\Nx_Projects\\InvoiceReconciliationPlatform",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "web-lint",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npx.CMD",
+        "args": [
+          "nx",
+          "lint",
+          "web",
+          "--skip-nx-cache",
+          "--output-style=static"
+        ],
+        "cwd": "D:\\Projects\\Nx_Projects\\InvoiceReconciliationPlatform",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "api-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npx.CMD",
+        "args": [
+          "nx",
+          "build",
+          "api",
+          "--skip-nx-cache",
+          "--output-style=static"
+        ],
+        "cwd": "D:\\Projects\\Nx_Projects\\InvoiceReconciliationPlatform",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "web-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npx.CMD",
+        "args": [
+          "nx",
+          "build",
+          "web",
+          "--skip-nx-cache",
+          "--output-style=static"
+        ],
+        "cwd": "D:\\Projects\\Nx_Projects\\InvoiceReconciliationPlatform",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "api-root-200",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "args": [
+          "dist/apps/api/main.js"
+        ],
+        "cwd": "D:\\Projects\\Nx_Projects\\InvoiceReconciliationPlatform",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "invoices-requires-auth",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "args": [
+          "dist/apps/api/main.js"
+        ],
+        "cwd": "D:\\Projects\\Nx_Projects\\InvoiceReconciliationPlatform",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "web-sign-in-200",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npx.CMD",
+        "args": [
+          "nx",
+          "serve",
+          "web",
+          "--port=4202",
+          "--output-style=static"
+        ],
+        "cwd": "D:\\Projects\\Nx_Projects\\InvoiceReconciliationPlatform",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}

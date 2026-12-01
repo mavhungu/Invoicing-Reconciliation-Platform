@@ -1,6 +1,11 @@
 import { Route } from '@angular/router';
 import { authGuard, roleGuard } from './core/auth/auth.guard';
+import { unsavedChangesGuard } from './core/auth/unsaved-changes.guard';
+import { CustomersPage } from './features/customers/customers-page';
 import { Dashboard } from './features/dashboard/dashboard';
+import { InvoiceDetail } from './features/invoices/invoice-detail';
+import { InvoiceEditor } from './features/invoices/invoice-editor';
+import { InvoicesPage } from './features/invoices/invoices-page';
 import { PlaceholderPage } from './features/placeholder-page';
 import { SignIn } from './features/login/sign-in';
 import { Shell } from './layout/shell';
@@ -15,13 +20,35 @@ export const appRoutes: Route[] = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: Dashboard, title: 'Dashboard | RonewaPay' },
       {
+        path: 'customers',
+        component: CustomersPage,
+        title: 'Customers | RonewaPay',
+      },
+      {
+        path: 'invoices/new',
+        component: InvoiceEditor,
+        canActivate: [roleGuard],
+        canDeactivate: [unsavedChangesGuard],
+        title: 'New invoice | RonewaPay',
+        data: { roles: ['owner', 'accountant'] },
+      },
+      {
         path: 'invoices',
-        component: PlaceholderPage,
+        component: InvoicesPage,
         title: 'Invoices | RonewaPay',
-        data: {
-          title: 'Invoices',
-          message: 'Your invoices will appear here once invoicing is connected.',
-        },
+      },
+      {
+        path: 'invoices/:id/edit',
+        component: InvoiceEditor,
+        canActivate: [roleGuard],
+        canDeactivate: [unsavedChangesGuard],
+        title: 'Edit invoice | RonewaPay',
+        data: { roles: ['owner', 'accountant'] },
+      },
+      {
+        path: 'invoices/:id',
+        component: InvoiceDetail,
+        title: 'Invoice | RonewaPay',
       },
       {
         path: 'reconciliation',

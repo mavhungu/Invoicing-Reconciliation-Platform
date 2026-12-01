@@ -26,4 +26,12 @@ export class ApiClient {
   ): Observable<TResponse> {
     return this.http.post<TResponse>(`${this.baseUrl}${path}`, body, options);
   }
+
+  patch<TResponse, TBody = unknown>(
+    path: string,
+    body: TBody,
+    options: ApiRequestOptions = {},
+  ): Observable<TResponse> {
+    return this.http.patch<TResponse>(`${this.baseUrl}${path}`, body, options);
+  }
 }

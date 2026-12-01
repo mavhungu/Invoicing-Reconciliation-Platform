@@ -1,0 +1,205 @@
+<header class="page-header">
+  <div>
+    <h1>Customers</h1>
+    <p class="subtitle">
+      {{ customers().length }}
+      {{ customers().length === 1 ? 'customer' : 'customers' }}
+    </p>
+  </div>
+  <div class="header-actions">
+    <label class="search-field">
+      <svg lucideSearch size="18" aria-hidden="true" />
+      <input
+        aria-label="Search customers"
+        placeholder="Search customers"
+        name="search"
+        [(ngModel)]="search"
+        (ngModelChange)="load()"
+      />
+    </label>
+    @if (canManage()) {
+      <button class="primary-button" type="button" (click)="openCreate()">
+        <svg lucideCirclePlus size="18" aria-hidden="true" />
+        New customer
+      </button>
+    }
+  </div>
+</header>
+
+@if (message()) {
+  <p class="message" role="alert">{{ message() }}</p>
+}
+
+@if (canManage() && formOpen()) {
+  <section class="panel customer-form-panel" aria-labelledby="customer-form-title">
+    <form #customerForm="ngForm" (ngSubmit)="save(customerForm)">
+      <div class="form-heading">
+        <h2 id="customer-form-title">
+          {{ editingId() ? 'Edit customer' : 'New customer' }}
+        </h2>
+        <button
+          class="secondary-button"
+          type="button"
+          (click)="cancelEdit(customerForm)"
+        >
+          Cancel
+        </button>
+      </div>
+      <label>
+        Customer name
+        <input
+          name="name"
+          autocomplete="organization"
+          required
+          maxlength="150"
+          [(ngModel)]="name"
+        />
+      </label>
+      <label>
+        Email
+        <input
+          name="email"
+          type="email"
+          autocomplete="email"
+          maxlength="254"
+          [(ngModel)]="email"
+        />
+      </label>
+      <label>
+        Phone
+        <input
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          maxlength="50"
+          [(ngModel)]="phone"
+        />
+      </label>
+      <label>
+        Tax number
+        <input name="taxNumber" maxlength="50" [(ngModel)]="taxNumber" />
+      </label>
+      <label class="payer-field">
+        Payer names
+        <input
+          name="payerNames"
+          maxlength="2000"
+          placeholder="Comma-separated bank statement names"
+          [(ngModel)]="payerNames"
+        />
+        <small>These names help match deposits to this customer.</small>
+      </label>
+      <label class="notes-field">
+        Notes
+        <textarea name="notes" rows="3" maxlength="2000" [(ngModel)]="notes"></textarea>
+      </label>
+      <div class="form-actions">
+        <button class="primary-button" type="submit" [disabled]="saving()">
+          @if (!saving()) {
+            <svg lucideCirclePlus size="17" aria-hidden="true" />
+          }
+          {{ saving() ? 'Saving...' : editingId() ? 'Save changes' : 'Create customer' }}
+        </button>
+      </div>
+    </form>
+  </section>
+}
+
+<section class="panel directory-panel" aria-label="Customer directory">
+  @if (loading()) {
+    <p class="empty-state" role="status">Loading customers...</p>
+  } @else if (customers().length === 0) {
+    <div class="empty-state">
+      <strong>No customers found</strong>
+      <p>
+        {{
+          search
+            ? 'Try another search.'
+            : 'Add your first customer to start tracking invoices and payments.'
+        }}
+      </p>
+      @if (canManage() && !search) {
+        <button class="primary-button" type="button" (click)="openCreate()">
+          <svg lucideCirclePlus size="18" aria-hidden="true" />
+          New customer
+        </button>
+      }
+    </div>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Customer</th>
+            <th scope="col">Contact</th>
+            <th scope="col" class="numeric">Open invoices</th>
+            <th scope="col" class="numeric">Outstanding</th>
+            <th scope="col">Payer names (used for matching)</th>
+            <th scope="col">Status</th>
+            @if (canManage()) {
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (customer of customers(); track customer.id) {
+            <tr>
+              <th scope="row" class="customer-name">{{ customer.name }}</th>
+              <td class="contact" data-label="Contact">
+                {{ customer.email || customer.phone || 'No contact details' }}
+              </td>
+              <td class="numeric" data-label="Open invoices">{{ customer.openInvoiceCount }}</td>
+              <td class="numeric" data-label="Outstanding">
+                <div class="money-values">
+                  @for (amount of customer.outstandingByCurrency; track amount.currency) {
+                    <span>{{ amount.cents / 100 | currency: amount.currency }}</span>
+                  } @empty {
+                    <span class="muted">—</span>
+                  }
+                </div>
+              </td>
+              <td data-label="Payer names">
+                <div class="payer-names">
+                  @for (payerName of customer.payerNames; track payerName) {
+                    <code>{{ payerName }}</code>
+                  } @empty {
+                    <span class="muted">Not set</span>
+                  }
+                </div>
+              </td>
+              <td data-label="Status">
+                <span class="status" [attr.data-status]="statusType(customer)">
+                  {{ statusLabel(customer) }}
+                </span>
+              </td>
+              @if (canManage()) {
+                <td class="actions-cell" data-label="Actions">
+                  <div class="row-actions">
+                    <button
+                      type="button"
+                      [attr.aria-label]="'Edit ' + customer.name"
+                      (click)="edit(customer)"
+                    >
+                      <svg lucidePencil size="16" aria-hidden="true" />
+                    </button>
+                    <button
+                      class="archive-button"
+                      type="button"
+                      [attr.aria-label]="'Archive ' + customer.name"
+                      (click)="archive(customer)"
+                    >
+                      <svg lucideArchive size="16" aria-hidden="true" />
+                    </button>
+                  </div>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">
+      Payer names teach reconciliation how each customer appears on bank statements.
+    </p>
+  }
+</section>

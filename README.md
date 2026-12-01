@@ -70,6 +70,14 @@ Protect routes with `JwtAuthGuard`; it verifies the JWT and rechecks the active 
 
 The Angular shell uses `AuthService` for in-memory session state, `AuthApiService` for typed auth endpoints, and `ApiClient` as the reusable typed HTTP wrapper for feature services. On protected browser routes it attempts cookie-based session restoration; access tokens are not stored in local storage. The HTTP interceptor adds bearer tokens to same-origin `/api/` requests and retries a protected API request once after refreshing a 401. The tenant selector asks the API to switch the active tenant before updating local state. During development, the Angular server proxies `/api` to the Nest API at `http://localhost:3000`; production must route `/api` to the API on the same origin (or explicitly configure CORS and credentials).
 
+## Phase 2: customers and invoicing
+
+The customer directory supports tenant-scoped create, search, edit, and soft archive. Customers with draft invoices cannot be archived. Invoice drafts can be created and edited; invoice numbering increments per tenant inside the invoice transaction. Amounts are stored as integer cents, quantities as thousandths, and VAT rates as basis points. The shared totals calculator uses integer arithmetic and rounds each line's amount and VAT half away from zero.
+
+Invoice actions are tenant-scoped and auditable. Drafts can be sent, due invoices can be marked overdue, and non-paid invoices can be voided with a reason; payment status is reserved for payment allocations. Invoice PDFs are streamed and include available tenant bank details. Email delivery and payment allocation/history are not part of this phase.
+
+The Phase 2 SQL migration is `prisma/migrations/20261106130000_customers_invoices`. Validate and apply migrations only after configuring the intended PostgreSQL database; do not point `db:migrate` at a production database without a reviewed deployment plan. PostgreSQL concurrency behavior and tenant isolation should be verified against a real test database before production use.
+
 ## CI and GitHub
 
 The GitHub Actions workflow at `.github/workflows/ci.yml` runs for pull requests and pushes to `main`. It installs from the npm lockfile, starts an ephemeral PostgreSQL service, applies committed Prisma migrations, and runs lint, tests, builds, and affected API end-to-end tests through Nx. This is a single Nx monorepo: `apps/api` belongs to the repository rooted here and should be committed and pushed from the workspace root along with the root manifests and Prisma files it depends on.

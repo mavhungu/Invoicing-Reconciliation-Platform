@@ -16,3 +16,32 @@ export const AccountRole = {
 } as const
 
 export type AccountRole = (typeof AccountRole)[keyof typeof AccountRole]
+
+
+export const InvoiceStatus = {
+  DRAFT: 'DRAFT',
+  SENT: 'SENT',
+  PARTIALLY_PAID: 'PARTIALLY_PAID',
+  PAID: 'PAID',
+  OVERDUE: 'OVERDUE',
+  VOID: 'VOID'
+} as const
+
+export type InvoiceStatus = (typeof InvoiceStatus)[keyof typeof InvoiceStatus]
+
+
+export const PaymentStatus = {
+  ACTIVE: 'ACTIVE',
+  REVERSED: 'REVERSED'
+} as const
+
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
+
+
+export const PaymentSource = {
+  MANUAL: 'MANUAL',
+  BANK_IMPORT: 'BANK_IMPORT',
+  RECONCILIATION: 'RECONCILIATION'
+} as const
+
+export type PaymentSource = (typeof PaymentSource)[keyof typeof PaymentSource]
