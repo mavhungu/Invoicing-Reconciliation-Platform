@@ -45,16 +45,16 @@ Freelancers and small businesses send invoices from Word or Excel, then manually
 
 ### 1.4 Fixed decisions
 
-| Decision | Choice |
-|---|---|
-| Frontend | Angular (latest version) |
-| Backend | NestJS (latest version) |
-| ORM | Prisma (latest version) |
-| Database | PostgreSQL (latest version) |
-| Tenancy | Multi-tenant from day one, shared database with `tenant_id` |
-| Positioning | CV showcase first, SA-reconciliation angle as the SaaS wedge |
-| Containers | **Not using Docker.** Run PostgreSQL and Redis locally, or use managed free-tier instances |
-| Versions | Always use the latest stable release of every framework and tool at project start; record them in the [Version Log](#12-version-log) |
+| Decision    | Choice                                                                                                                               |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Frontend    | Angular (latest version)                                                                                                             |
+| Backend     | NestJS (latest version)                                                                                                              |
+| ORM         | Prisma (latest version)                                                                                                              |
+| Database    | PostgreSQL (latest version)                                                                                                          |
+| Tenancy     | Multi-tenant from day one, shared database with `tenant_id`                                                                          |
+| Positioning | CV showcase first, SA-reconciliation angle as the SaaS wedge                                                                         |
+| Containers  | **Not using Docker.** Run PostgreSQL and Redis locally, or use managed free-tier instances                                           |
+| Versions    | Always use the latest stable release of every framework and tool at project start; record them in the [Version Log](#12-version-log) |
 
 ---
 
@@ -82,20 +82,20 @@ Freelancers and small businesses send invoices from Word or Excel, then manually
 
 ## 3. Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Frontend | Angular (standalone components, signals), Angular Router, a UI library of your choice, Chart library for dashboard |
-| Backend | NestJS, class-validator / class-transformer (or Zod), Passport/JWT |
-| Database | PostgreSQL with Row-Level Security |
-| ORM | Prisma (with a client extension or transaction wrapper to set the tenant context) |
-| Jobs / Queue | Redis + BullMQ |
-| PDF | A server-side PDF library (e.g. Puppeteer or PDFKit) |
-| Email | Transactional email provider (Ethereal or Mailtrap in dev) |
-| Files | Local disk in dev, S3-compatible storage in production |
-| Testing | Jest (unit/integration), Supertest (API), Playwright or Cypress (E2E) |
-| DevOps | GitHub Actions CI/CD; deployment to a PaaS or a VPS with a process manager (no containers) |
-| Docs | Swagger/OpenAPI, architecture diagram (Mermaid) |
-| Repo | Monorepo (Nx or pnpm workspaces) |
+| Layer        | Technology                                                                                                         |
+| ------------ | ------------------------------------------------------------------------------------------------------------------ |
+| Frontend     | Angular (standalone components, signals), Angular Router, a UI library of your choice, Chart library for dashboard |
+| Backend      | NestJS, class-validator / class-transformer (or Zod), Passport/JWT                                                 |
+| Database     | PostgreSQL with Row-Level Security                                                                                 |
+| ORM          | Prisma (with a client extension or transaction wrapper to set the tenant context)                                  |
+| Jobs / Queue | Redis + BullMQ                                                                                                     |
+| PDF          | A server-side PDF library (e.g. Puppeteer or PDFKit)                                                               |
+| Email        | Transactional email provider (Ethereal or Mailtrap in dev)                                                         |
+| Files        | Local disk in dev, S3-compatible storage in production                                                             |
+| Testing      | Jest (unit/integration), Supertest (API), Playwright or Cypress (E2E)                                              |
+| DevOps       | GitHub Actions CI/CD; deployment to a PaaS or a VPS with a process manager (no containers)                         |
+| Docs         | Swagger/OpenAPI, architecture diagram (Mermaid)                                                                    |
+| Repo         | Monorepo (Nx or pnpm workspaces)                                                                                   |
 
 ---
 
@@ -118,19 +118,19 @@ Freelancers and small businesses send invoices from Word or Excel, then manually
 
 ### 4.2 NestJS modules
 
-| Module | Responsibility |
-|---|---|
-| `auth` | Login, JWT + refresh tokens, guards |
-| `tenants` | Organisations, memberships, roles (owner, accountant, viewer) |
-| `customers` | Customer records |
-| `invoices` | Invoices, lines, tax, status lifecycle, PDF generation |
-| `payments` | Payments and allocations to invoices |
-| `bank-accounts` | Bank accounts per tenant |
-| `statements` | Upload, per-bank parsers, normalisation |
-| `reconciliation` | Matching engine, review queue, matching rules |
-| `notifications` | Overdue reminders by email |
-| `audit` | Append-only audit log |
-| `jobs` | BullMQ processors (statement processing, reminders, recurring invoices) |
+| Module           | Responsibility                                                          |
+| ---------------- | ----------------------------------------------------------------------- |
+| `auth`           | Login, JWT + refresh tokens, guards                                     |
+| `tenants`        | Organisations, memberships, roles (owner, accountant, viewer)           |
+| `customers`      | Customer records                                                        |
+| `invoices`       | Invoices, lines, tax, status lifecycle, PDF generation                  |
+| `payments`       | Payments and allocations to invoices                                    |
+| `bank-accounts`  | Bank accounts per tenant                                                |
+| `statements`     | Upload, per-bank parsers, normalisation                                 |
+| `reconciliation` | Matching engine, review queue, matching rules                           |
+| `notifications`  | Overdue reminders by email                                              |
+| `audit`          | Append-only audit log                                                   |
+| `jobs`           | BullMQ processors (statement processing, reminders, recurring invoices) |
 
 ### 4.3 Multi-tenancy model
 
@@ -176,13 +176,13 @@ Key relationships:
 
 Each unmatched bank transaction (credits only) is scored against open invoices:
 
-| Rule | Signal | Confidence |
-|---|---|---|
-| 1. Exact reference | Invoice number found in the bank reference | High |
-| 2. Amount + customer | Exact outstanding amount and a known payer name or saved rule | High |
-| 3. Amount + fuzzy name | Exact amount, normalised token-based name similarity | Medium |
-| 4. Sum match | One deposit equals the sum of several open invoices for the same customer | Medium (flagged) |
-| 5. Partial payment | Amount below the outstanding balance | Low (always reviewed) |
+| Rule                   | Signal                                                                    | Confidence            |
+| ---------------------- | ------------------------------------------------------------------------- | --------------------- |
+| 1. Exact reference     | Invoice number found in the bank reference                                | High                  |
+| 2. Amount + customer   | Exact outstanding amount and a known payer name or saved rule             | High                  |
+| 3. Amount + fuzzy name | Exact amount, normalised token-based name similarity                      | Medium                |
+| 4. Sum match           | One deposit equals the sum of several open invoices for the same customer | Medium (flagged)      |
+| 5. Partial payment     | Amount below the outstanding balance                                      | Low (always reviewed) |
 
 Behaviour:
 
@@ -202,6 +202,7 @@ Each phase has **tasks**, **deliverables**, and an **exit checklist**. Do not st
 ### Phase 0: Preparation (before Week 1)
 
 **Tasks**
+
 - [ ] Install the latest stable Node.js (LTS), package manager, PostgreSQL and Redis (local installs, or managed free-tier instances)
 - [x] Create the Git repository and decide branching strategy
 - [ ] Export real CSV statements from two or three SA banks (redact personal details) and store them under `docs/sample-statements/` (git-ignored if sensitive)
@@ -211,6 +212,7 @@ Each phase has **tasks**, **deliverables**, and an **exit checklist**. Do not st
 **Deliverables:** repo initialised, sample statements collected, bank format notes.
 
 **Exit checklist**
+
 - [ ] At least two real bank formats documented
 - [ ] Tooling installed and verified
 
@@ -221,6 +223,7 @@ Each phase has **tasks**, **deliverables**, and an **exit checklist**. Do not st
 **Focus:** monorepo, infrastructure, auth, tenancy, audit.
 
 **Tasks**
+
 - [x] Scaffold monorepo with `apps/api`, `apps/web`, `libs/shared`
 - [ ] Local services: PostgreSQL and Redis running (local install or managed instance); dev email via Ethereal/Mailtrap
 - [ ] Root scripts to start the API, web app and workers, plus a documented setup section in this README
@@ -236,6 +239,7 @@ Each phase has **tasks**, **deliverables**, and an **exit checklist**. Do not st
 **Deliverables:** the stack runs locally with documented scripts; a user can register, log in and select a tenant.
 
 **Exit checklist**
+
 - [ ] A fresh clone can be set up and running by following the README setup steps
 - [ ] Cross-tenant access test fails as expected (isolation proven)
 - [ ] CI pipeline green
@@ -248,21 +252,23 @@ Each phase has **tasks**, **deliverables**, and an **exit checklist**. Do not st
 **Focus:** the core invoicing domain.
 
 **Tasks**
+
 - [x] Customers CRUD (tenant-scoped, soft-archive instead of delete)
 - [x] Invoices with lines, quantity, unit price, discount, configurable VAT
-- [ ] Invoice status lifecycle: draft → sent → partially paid → paid → overdue → void
+- [x] Invoice status lifecycle for draft, sent, overdue, and void; payment statuses are updated by allocations in Phase 3
 - [x] Sequential per-tenant invoice numbering in a transaction
 - [x] Decimal-safe totals calculation in a single shared function, with unit tests
 - [x] PDF generation and download
-- [ ] Send invoice by email with PDF attached
+- [x] Send invoice by email with PDF attached
 - [x] Angular: customer list/form, invoice list, invoice editor, invoice detail with status
 
 **Deliverables:** a user can create, send, and download an invoice.
 
 **Exit checklist**
+
 - [x] Totals and VAT tests pass, including rounding edge cases
-- [ ] Invoice numbers never duplicate under concurrent creation (test it)
-- [ ] Voiding creates an audit entry and never deletes data
+- [x] Invoice numbers never duplicate under concurrent creation (test it)
+- [x] Voiding creates an audit entry and never deletes data
 
 ---
 
@@ -271,6 +277,7 @@ Each phase has **tasks**, **deliverables**, and an **exit checklist**. Do not st
 **Focus:** recording payments and background jobs.
 
 **Tasks**
+
 - [ ] Payments and **payment_allocations** (partial payments, one payment across several invoices)
 - [ ] Automatic invoice status updates from allocations
 - [ ] Recurring invoices via BullMQ scheduled jobs
@@ -281,6 +288,7 @@ Each phase has **tasks**, **deliverables**, and an **exit checklist**. Do not st
 **Deliverables:** manual payments work end to end; recurring invoices and reminders run in the background.
 
 **Exit checklist**
+
 - [ ] Over-allocation is prevented
 - [ ] Jobs are idempotent (re-running never double-sends or double-creates)
 - [ ] Reminder schedule configurable per tenant
@@ -292,6 +300,7 @@ Each phase has **tasks**, **deliverables**, and an **exit checklist**. Do not st
 **Focus:** the SA-specific ingestion pipeline.
 
 **Tasks**
+
 - [ ] Upload endpoint (CSV) with file validation and size limits
 - [ ] Parser interface plus one parser per bank format, with auto-detection or user selection
 - [ ] Normalised `bank_transactions` shape (date, signed amount, reference, description, balance)
@@ -303,6 +312,7 @@ Each phase has **tasks**, **deliverables**, and an **exit checklist**. Do not st
 **Deliverables:** uploading the same statement twice produces zero duplicates.
 
 **Exit checklist**
+
 - [ ] Parsers tested against the real sample files from Phase 0
 - [ ] Idempotency test passes
 - [ ] Malformed file test passes without crashing the worker
@@ -314,6 +324,7 @@ Each phase has **tasks**, **deliverables**, and an **exit checklist**. Do not st
 **Focus:** the showpiece.
 
 **Tasks**
+
 - [ ] Implement the five matching rules from [section 7](#7-matching-engine-specification)
 - [ ] Confidence scoring and a configurable auto-apply threshold
 - [ ] Review queue API and Angular UI (confirm, reject, reassign, split)
@@ -326,6 +337,7 @@ Each phase has **tasks**, **deliverables**, and an **exit checklist**. Do not st
 **Deliverables:** statements reconcile automatically; uncertain matches land in a review queue.
 
 **Exit checklist**
+
 - [ ] Auto-match rate measured and recorded in the README
 - [ ] All edge cases in section 7 have tests
 - [ ] Every match, rejection and unmatch is audited
@@ -337,6 +349,7 @@ Each phase has **tasks**, **deliverables**, and an **exit checklist**. Do not st
 **Focus:** dashboard, quality, deployment, documentation.
 
 **Tasks**
+
 - [ ] Dashboard: ageing report, cash received over time, unreconciled count
 - [ ] Rate limiting, security headers, input sanitisation, secrets via environment variables
 - [ ] Swagger/OpenAPI documentation
@@ -349,6 +362,7 @@ Each phase has **tasks**, **deliverables**, and an **exit checklist**. Do not st
 **Deliverables:** deployed, documented, demo-ready product.
 
 **Exit checklist**
+
 - [ ] Live URL works with the demo tenant
 - [ ] CI/CD deploys on merge to main
 - [ ] All items in [Definition of Done](#9-definition-of-done) are ticked
@@ -390,6 +404,7 @@ Separate from this build, treat the **vehicle maintenance and compliance tracker
 - Existing familiarity with fleet operators and tracking platforms.
 
 **Cheap validation before any code:**
+
 - [ ] Speak to two or three small fleet operators
 - [ ] Ask how they track expiries and services today, and what lapses have cost them
 - [ ] Decide whether to pursue it after the invoicing project ships
@@ -400,26 +415,26 @@ Separate from this build, treat the **vehicle maintenance and compliance tracker
 
 Record the exact versions in use at project start (use the latest stable of each).
 
-| Tool | Version | Date recorded |
-|---|---|---|
-| Node.js | | |
-| Angular | | |
-| NestJS | | |
-| Prisma | | |
-| PostgreSQL | | |
-| Redis | | |
-| BullMQ | | |
+| Tool       | Version | Date recorded |
+| ---------- | ------- | ------------- |
+| Node.js    |         |               |
+| Angular    |         |               |
+| NestJS     |         |               |
+| Prisma     |         |               |
+| PostgreSQL |         |               |
+| Redis      |         |               |
+| BullMQ     |         |               |
 
 ---
 
 ## Progress Tracker
 
-| Phase | Status | Started | Completed |
-|---|---|---|---|
-| 0. Preparation | In progress | | |
-| 1. Foundation | In progress | | |
-| 2. Customers and Invoices | In progress | 2026-11-06 | |
-| 3. Payments and Automation | ☐ | | |
-| 4. Statement Import | ☐ | | |
-| 5. Reconciliation Engine | ☐ | | |
-| 6. Reporting, Hardening and Launch | ☐ | | |
+| Phase                              | Status      | Started    | Completed  |
+| ---------------------------------- | ----------- | ---------- | ---------- |
+| 0. Preparation                     | In progress |            |            |
+| 1. Foundation                      | In progress |            |            |
+| 2. Customers and Invoices          | Complete    | 2026-11-06 | 2026-12-01 |
+| 3. Payments and Automation         | ☐           |            |            |
+| 4. Statement Import                | ☐           |            |            |
+| 5. Reconciliation Engine           | ☐           |            |            |
+| 6. Reporting, Hardening and Launch | ☐           |            |            |

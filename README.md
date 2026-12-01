@@ -53,6 +53,7 @@ Users are global identities; tenant-specific roles and access live in `Membershi
 ```powershell
 Copy-Item .env.example .env
 # Set DATABASE_URL and AUTH_ACCESS_TOKEN_SECRET in .env.
+# To enable invoice email delivery, also set SMTP_URL and SMTP_FROM.
 npm run db:validate
 npm run db:generate
 npm run db:migrate
@@ -74,9 +75,21 @@ The Angular shell uses `AuthService` for in-memory session state, `AuthApiServic
 
 The customer directory supports tenant-scoped create, search, edit, and soft archive. Customers with draft invoices cannot be archived. Invoice drafts can be created and edited; invoice numbering increments per tenant inside the invoice transaction. Amounts are stored as integer cents, quantities as thousandths, and VAT rates as basis points. The shared totals calculator uses integer arithmetic and rounds each line's amount and VAT half away from zero.
 
-Invoice actions are tenant-scoped and auditable. Drafts can be sent, due invoices can be marked overdue, and non-paid invoices can be voided with a reason; payment status is reserved for payment allocations. Invoice PDFs are streamed and include available tenant bank details. Email delivery and payment allocation/history are not part of this phase.
+Invoice actions are tenant-scoped and auditable. Drafts can be sent by email as PDF attachments when `SMTP_URL` and `SMTP_FROM` are configured; the send action serializes concurrent attempts and only changes the invoice to `SENT` after the SMTP server accepts the message. The invoice row remains locked while SMTP delivery is in progress (with a bounded timeout); SMTP cannot guarantee exactly-once delivery if the server accepts a message but its acknowledgement is lost. For higher volume, use a transactional outbox. Due invoices can be marked overdue, and non-paid invoices can be voided with a reason; payment status is reserved for payment allocations. Invoice PDFs are streamed and include available tenant bank details. SMTP settings can point to a development service such as Ethereal or Mailtrap.
 
-The Phase 2 SQL migration is `prisma/migrations/20261106130000_customers_invoices`. Validate and apply migrations only after configuring the intended PostgreSQL database; do not point `db:migrate` at a production database without a reviewed deployment plan. PostgreSQL concurrency behavior and tenant isolation should be verified against a real test database before production use.
+Phase 2 migrations include `prisma/migrations/20261106130000_customers_invoices` and `prisma/migrations/20261106140000_invoice_issue_date_default`. Validate and apply migrations only after configuring the intended PostgreSQL database; do not point `db:migrate` at a production database without a reviewed deployment plan. The API test suite includes an opt-in PostgreSQL concurrency test for invoice numbering. It is enabled in CI against its disposable PostgreSQL service; when running it locally, use a dedicated database whose name ends in `_test` and set `RUN_PHASE2_DB_TESTS=true`.
+
+### Phase 2 implementation notes
+
+**Schema and payment design:** `Customer`, `Invoice`, and `InvoiceLine` all carry `tenantId`, tenant indexes, and composite relations. Customers are soft-archived through `archivedAt`. `Invoice.outstandingCents` is the remaining amount; active `PaymentAllocation` rows in Phase 3 will reduce it, and reversing an allocation will restore it rather than deleting financial history. Voiding an invoice sets `voidedAt`, leaves the invoice and lines intact, and writes an audit entry.
+
+**Invoice numbering:** a tenant-owned `InvoiceCounter` row updated with `increment` inside the invoice transaction was chosen over per-tenant database sequences or serializable retry loops. It is simple, tenant-scoped, atomic, and avoids managing one sequence per tenant. The counter and invoice use the same database transaction, while the unique `(tenantId, invoiceNumber)` constraint is the final race guard. An opt-in PostgreSQL test creates 12 invoices concurrently and verifies consecutive, gap-free numbers.
+
+**Invoice status state machine:** `DRAFT -> SENT -> OVERDUE -> PARTIALLY_PAID/PAID` and voiding are the Phase 2 lifecycle rules. `PAID` and `PARTIALLY_PAID` are reserved for Phase 3 allocation processing. Owner/accountant roles may edit drafts, send, mark overdue, or void; sent invoices cannot be edited. Corrections use void-and-reissue or a later credit-note flow. Every successful transition is audited.
+
+**PDF technology:** PDFKit is used instead of Puppeteer because invoices need a small, deterministic text/table layout and no browser rendering. PDFKit starts with a lower memory and startup cost, works as a streamed PDF response, and does not require a bundled browser. Puppeteer would be preferable for complex HTML/CSS layout, but it is not justified for this template. The invoice is generated as a read stream and piped to the HTTP response.
+
+**Angular state:** invoice editing uses reactive forms for validation and line management, signals for loading/error/live-total state, and a shared calculation function for totals. The unsaved-changes route guard protects the editor. Invoice detail uses signals and the typed API service, while server state is refreshed after send, overdue, void, and PDF actions.
 
 ## CI and GitHub
 

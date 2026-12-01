@@ -33,6 +33,17 @@ export interface InvoiceRecord {
   totalCents: number;
   outstandingCents: number;
   notes: string | null;
+  paymentAllocations: Array<{
+    id: string;
+    amountCents: number;
+    createdAt: string;
+    payment: {
+      id: string;
+      paymentDate: string;
+      reference: string | null;
+      status: 'ACTIVE' | 'REVERSED';
+    };
+  }>;
 }
 
 @Injectable({ providedIn: 'root' })

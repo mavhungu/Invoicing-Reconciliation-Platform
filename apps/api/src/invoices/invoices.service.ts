@@ -3,6 +3,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { Prisma } from '../generated/prisma/client';
 import {
   calculateInvoiceTotals,
   INVOICE_STATUSES,
@@ -11,6 +12,7 @@ import {
 } from '@invoice-reconciliation-platform/shared';
 import { InvoiceStatus as PrismaInvoiceStatus } from '../generated/prisma/enums';
 import { PrismaService } from '../prisma/prisma.service';
+import { InvoiceEmailService } from './invoice-email.service';
 import { CreateInvoiceDto } from './dto/create-invoice.dto';
 import type { Readable } from 'node:stream';
 
@@ -18,9 +20,41 @@ const MAX_DATABASE_INT = 2_147_483_647;
 
 const invoiceInclude = {
   customer: {
-    select: { id: true, name: true, email: true, phone: true, billingAddress: true },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      phone: true,
+      billingAddress: true,
+    },
   },
   lines: { orderBy: { position: 'asc' as const } },
+  paymentAllocations: {
+    where: { reversedAt: null },
+    select: {
+      id: true,
+      amountCents: true,
+      createdAt: true,
+      payment: {
+        select: {
+          id: true,
+          paymentDate: true,
+          reference: true,
+          status: true,
+        },
+      },
+    },
+    orderBy: { createdAt: 'desc' as const },
+  },
+};
+type InvoiceForPdf = Prisma.InvoiceGetPayload<{
+  include: typeof invoiceInclude;
+}>;
+type TenantForPdf = {
+  name: string;
+  taxNumber: string | null;
+  address: Prisma.JsonValue | null;
+  bankDetails: Prisma.JsonValue | null;
 };
 
 function assertDatabaseAmounts(values: number[]): void {
@@ -44,12 +78,12 @@ function dateOnly(value: Date): string {
 
 @Injectable()
 export class InvoicesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly invoiceEmail: InvoiceEmailService,
+  ) {}
 
-  list(
-    tenantId: string,
-    status?: string,
-  ) {
+  list(tenantId: string, status?: string) {
     if (status && !INVOICE_STATUSES.includes(status as InvoiceStatus)) {
       throw new BadRequestException('Unknown invoice status.');
     }
@@ -303,9 +337,12 @@ export class InvoicesService {
 
       if (
         nextStatus === 'OVERDUE' &&
-        current.dueDate.getTime() >= new Date(`${dateOnly(new Date())}T00:00:00.000Z`).getTime()
+        current.dueDate.getTime() >=
+          new Date(`${dateOnly(new Date())}T00:00:00.000Z`).getTime()
       ) {
-        throw new BadRequestException('An invoice cannot be overdue before its due date.');
+        throw new BadRequestException(
+          'An invoice cannot be overdue before its due date.',
+        );
       }
 
       const update = await transaction.invoice.updateMany({
@@ -317,7 +354,9 @@ export class InvoicesService {
         },
       });
       if (update.count !== 1) {
-        throw new BadRequestException('The invoice changed before this action completed.');
+        throw new BadRequestException(
+          'The invoice changed before this action completed.',
+        );
       }
 
       const updated = await transaction.invoice.findFirstOrThrow({
@@ -343,16 +382,95 @@ export class InvoicesService {
     });
   }
 
+  send(tenantId: string, actorId: string, invoiceId: string) {
+    return this.prisma.withTenant(
+      tenantId,
+      async (transaction) => {
+        await transaction.$queryRaw`
+        SELECT "id" FROM "Invoice"
+        WHERE "tenantId" = ${tenantId}::uuid AND "id" = ${invoiceId}::uuid
+        FOR UPDATE
+      `;
+        const current = await transaction.invoice.findFirst({
+          where: { id: invoiceId, tenantId },
+          include: invoiceInclude,
+        });
+        if (!current) {
+          throw new NotFoundException('Invoice not found.');
+        }
+        if (current.status !== 'DRAFT') {
+          throw new BadRequestException('Only draft invoices can be sent.');
+        }
+        if (!current.customer.email) {
+          throw new BadRequestException(
+            'Add an email address to the customer before sending this invoice.',
+          );
+        }
+
+        const tenant = await transaction.tenant.findUnique({
+          where: { id: tenantId },
+          select: {
+            name: true,
+            taxNumber: true,
+            address: true,
+            bankDetails: true,
+          },
+        });
+        const pdf = await this.renderPdf(current, tenant);
+        await this.invoiceEmail.sendInvoice(
+          current.customer.email,
+          current.invoiceNumber,
+          pdf,
+        );
+
+        const update = await transaction.invoice.updateMany({
+          where: { id: invoiceId, tenantId, status: 'DRAFT' },
+          data: { status: 'SENT', sentAt: new Date() },
+        });
+        if (update.count !== 1) {
+          throw new BadRequestException(
+            'The invoice changed before it was sent.',
+          );
+        }
+
+        const sent = await transaction.invoice.findFirstOrThrow({
+          where: { id: invoiceId, tenantId },
+          include: invoiceInclude,
+        });
+        await transaction.auditLog.create({
+          data: {
+            tenantId,
+            actorId,
+            action: 'invoice.sent',
+            entityType: 'Invoice',
+            entityId: invoiceId,
+            before: { status: current.status },
+            after: { status: sent.status, recipient: current.customer.email },
+          },
+        });
+        return sent;
+      },
+      { maxWait: 10_000, timeout: 60_000 },
+    );
+  }
+
   async createPdfStream(
     tenantId: string,
     invoiceId: string,
   ): Promise<Readable> {
     const invoice = await this.get(tenantId, invoiceId);
-    const { default: PDFDocument } = await import('pdfkit');
     const tenant = await this.prisma.tenant.findUnique({
       where: { id: tenantId },
       select: { name: true, taxNumber: true, address: true, bankDetails: true },
     });
+    return this.renderPdf(invoice, tenant);
+  }
+
+  private async renderPdf(
+    invoice: InvoiceForPdf,
+    tenant: TenantForPdf | null,
+  ): Promise<Readable> {
+    const { default: PDFDocument } = await import('pdfkit');
     const document = new PDFDocument({ size: 'A4', margin: 48 });
     document.fontSize(20).text(tenant?.name ?? 'Invoice');
     document.moveDown(0.5);
@@ -361,11 +479,21 @@ export class InvoicesService {
     }
     if (tenant?.address && typeof tenant.address === 'object') {
       const address = tenant.address as Record<string, unknown>;
-      document.fontSize(9).text(
-        [address['line1'], address['line2'], address['city'], address['postalCode']]
-          .filter((part): part is string => typeof part === 'string' && part.length > 0)
-          .join(', '),
-      );
+      document
+        .fontSize(9)
+        .text(
+          [
+            address['line1'],
+            address['line2'],
+            address['city'],
+            address['postalCode'],
+          ]
+            .filter(
+              (part): part is string =>
+                typeof part === 'string' && part.length > 0,
+            )
+            .join(', '),
+        );
     }
 
     document.moveDown().fontSize(14).text(`Invoice ${invoice.invoiceNumber}`);
@@ -377,7 +505,9 @@ export class InvoicesService {
     }
     document.moveDown();
 
-    document.font('Helvetica-Bold').text('Description', 48, document.y, { continued: true });
+    document
+      .font('Helvetica-Bold')
+      .text('Description', 48, document.y, { continued: true });
     document.text('Amount', { align: 'right' });
     document.font('Helvetica');
     for (const line of invoice.lines) {
@@ -387,9 +517,12 @@ export class InvoicesService {
       }).format(line.totalCents / 100);
       document.text(line.description, 48, document.y, { continued: true });
       document.text(amount, { align: 'right' });
-      document.fontSize(8).fillColor('#526075').text(
-        `Qty ${line.quantityMilli / 1000} · VAT ${line.vatRateBasisPoints / 100}%`,
-      );
+      document
+        .fontSize(8)
+        .fillColor('#526075')
+        .text(
+          `Qty ${line.quantityMilli / 1000} · VAT ${line.vatRateBasisPoints / 100}%`,
+        );
       document.fontSize(10).fillColor('#000000');
     }
 
@@ -399,10 +532,18 @@ export class InvoicesService {
         style: 'currency',
         currency: invoice.currency,
       }).format(cents / 100);
-    document.text(`Subtotal: ${formatMoney(invoice.subtotalCents)}`, { align: 'right' });
-    document.text(`Discount: ${formatMoney(invoice.discountTotalCents)}`, { align: 'right' });
-    document.text(`VAT: ${formatMoney(invoice.vatTotalCents)}`, { align: 'right' });
-    document.font('Helvetica-Bold').text(`Total: ${formatMoney(invoice.totalCents)}`, { align: 'right' });
+    document.text(`Subtotal: ${formatMoney(invoice.subtotalCents)}`, {
+      align: 'right',
+    });
+    document.text(`Discount: ${formatMoney(invoice.discountTotalCents)}`, {
+      align: 'right',
+    });
+    document.text(`VAT: ${formatMoney(invoice.vatTotalCents)}`, {
+      align: 'right',
+    });
+    document
+      .font('Helvetica-Bold')
+      .text(`Total: ${formatMoney(invoice.totalCents)}`, { align: 'right' });
     document.font('Helvetica');
 
     if (tenant?.bankDetails && typeof tenant.bankDetails === 'object') {
@@ -413,7 +554,10 @@ export class InvoicesService {
         ['Account number', bank['accountNumber']],
         ['Branch code', bank['branchCode']],
       ]
-        .filter((entry): entry is [string, string] => typeof entry[1] === 'string' && entry[1].length > 0)
+        .filter(
+          (entry): entry is [string, string] =>
+            typeof entry[1] === 'string' && entry[1].length > 0,
+        )
         .map(([label, value]) => `${label}: ${value}`);
       if (details.length) {
         document.moveDown().fontSize(9).text('Payment details');

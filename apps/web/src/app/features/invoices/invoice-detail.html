@@ -7,7 +7,10 @@
     @if (invoice(); as current) {
     <p class="mobile-customer">{{ current.customer.name }}</p>
     <div class="title-row">
-      <h1><span class="desktop-title-prefix">Invoice </span>{{ current.invoiceNumber }}</h1>
+      <h1>
+        <span class="desktop-title-prefix">Invoice </span>{{
+        current.invoiceNumber }}
+      </h1>
       <span class="status" [attr.data-status]="current.status">
         {{ statusLabel(current.status) }}
       </span>
@@ -16,124 +19,208 @@
     }
   </div>
   @if (invoice(); as current) {
-    <div class="header-actions">
-      @if (canManage() && current.status === 'DRAFT') {
-        <a class="secondary-button edit-button" [routerLink]="['/invoices', current.id, 'edit']">
-          <svg lucidePencil size="15" />
-          Edit draft
-        </a>
-        <button class="primary-button" type="button" [disabled]="busy()" (click)="send()">
-          <svg lucideSend size="15" />
-          <span class="desktop-action-label">Mark as sent</span>
-          <span class="mobile-action-label">Send invoice</span>
-        </button>
-      }
-      @if (canManage() && canMarkOverdue(current)) {
-        <button class="secondary-button" type="button" [disabled]="busy()" (click)="markOverdue()">
-          <svg lucideCalendarDays size="15" />
-          Mark overdue
-        </button>
-      }
-      @if (canManage() && current.status !== 'VOID' && current.status !== 'PAID') {
-        <button class="danger-button" type="button" [disabled]="busy()" (click)="voidInvoice()">
-          <svg lucideBan size="15" />
-          Void
-        </button>
-      }
-      <button class="secondary-button download-button" type="button" [disabled]="busy()" (click)="downloadPdf()">
-        <svg lucideDownload size="15" />
-        Download PDF
-      </button>
-    </div>
+  <div class="header-actions">
+    @if (canManage() && current.status === 'DRAFT') {
+    <a
+      class="secondary-button edit-button"
+      [routerLink]="['/invoices', current.id, 'edit']"
+    >
+      <svg lucidePencil size="15" />
+      Edit draft
+    </a>
+    <button
+      class="primary-button"
+      type="button"
+      [disabled]="busy()"
+      (click)="send()"
+    >
+      <svg lucideSend size="15" />
+      <span class="desktop-action-label">Mark as sent</span>
+      <span class="mobile-action-label">Send invoice</span>
+    </button>
+    } @if (canManage() && canMarkOverdue(current)) {
+    <button
+      class="secondary-button"
+      type="button"
+      [disabled]="busy()"
+      (click)="markOverdue()"
+    >
+      <svg lucideCalendarDays size="15" />
+      Mark overdue
+    </button>
+    } @if (canManage() && current.status !== 'VOID' && current.status !==
+    'PAID') {
+    <button
+      class="danger-button"
+      type="button"
+      [disabled]="busy()"
+      (click)="voidInvoice()"
+    >
+      <svg lucideBan size="15" />
+      Void
+    </button>
+    }
+    <button
+      class="secondary-button download-button"
+      type="button"
+      [disabled]="busy()"
+      (click)="downloadPdf()"
+    >
+      <svg lucideDownload size="15" />
+      Download PDF
+    </button>
+  </div>
   }
 </header>
 
 @if (message()) {
-  <p class="message" role="alert">{{ message() }}</p>
-}
-@if (busy() && !invoice()) {
-  <p class="empty-state">Loading invoice...</p>
-}
+<p class="message" role="alert">{{ message() }}</p>
+} @if (busy() && !invoice()) {
+<p class="empty-state">Loading invoice...</p>
+} @if (invoice(); as current) {
+<div class="detail-grid">
+  <main>
+    <section class="panel invoice-customer-panel">
+      <div class="summary-header">
+        <div>
+          <p class="eyebrow">
+            <span class="desktop-customer-label">Bill to</span>
+            <span class="mobile-customer-label">Customer</span>
+          </p>
+          <h2>{{ current.customer.name }}</h2>
+          @if (current.customer.email) {
+          <p>{{ current.customer.email }}</p>
+          }
+        </div>
+      </div>
 
-@if (invoice(); as current) {
-  <div class="detail-grid">
-    <main>
-      <section class="panel invoice-customer-panel">
-        <div class="summary-header">
-          <div>
-            <p class="eyebrow">
-              <span class="desktop-customer-label">Bill to</span>
-              <span class="mobile-customer-label">Customer</span>
-            </p>
-            <h2>{{ current.customer.name }}</h2>
-            @if (current.customer.email) {
-              <p>{{ current.customer.email }}</p>
+      <p class="mobile-dates">
+        Issued {{ current.issueDate | date: 'd MMM yyyy' : 'UTC' }} · Due {{
+        current.dueDate | date: 'd MMM yyyy' : 'UTC' }}
+      </p>
+
+      <div class="date-grid">
+        <div>
+          <span>Issue date</span
+          ><strong>{{ current.issueDate | date: 'mediumDate' : 'UTC' }}</strong>
+        </div>
+        <div>
+          <span>Due date</span
+          ><strong>{{ current.dueDate | date: 'mediumDate' : 'UTC' }}</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel invoice-lines-panel">
+      <h2 class="line-items-title">Line items</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Qty</th>
+              <th>VAT</th>
+              <th class="amount">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (line of current.lines; track line.id) {
+            <tr>
+              <td data-label="Description">
+                {{ line.description }}
+                <span class="mobile-line-meta">
+                  {{ line.quantityMilli / 1000 }} × {{
+                  money(line.unitPriceCents) | currency: current.currency }}
+                </span>
+              </td>
+              <td data-label="Qty">{{ line.quantityMilli / 1000 }}</td>
+              <td data-label="VAT">{{ line.vatRateBasisPoints / 100 }}%</td>
+              <td class="amount" data-label="Amount">
+                {{ money(line.totalCents) | currency: current.currency }}
+              </td>
+            </tr>
             }
-          </div>
-        </div>
+          </tbody>
+        </table>
+      </div>
 
-        <p class="mobile-dates">
-          Issued {{ current.issueDate | date: 'd MMM yyyy' : 'UTC' }}
-          · Due {{ current.dueDate | date: 'd MMM yyyy' : 'UTC' }}
-        </p>
-
-        <div class="date-grid">
-          <div><span>Issue date</span><strong>{{ current.issueDate | date: 'mediumDate' : 'UTC' }}</strong></div>
-          <div><span>Due date</span><strong>{{ current.dueDate | date: 'mediumDate' : 'UTC' }}</strong></div>
+      <div class="totals">
+        <div>
+          <span>Subtotal</span
+          ><strong
+            >{{ money(current.subtotalCents) | currency: current.currency
+            }}</strong
+          >
         </div>
-      </section>
-
-      <section class="panel invoice-lines-panel">
-        <h2 class="line-items-title">Line items</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Description</th><th>Qty</th><th>VAT</th><th class="amount">Amount</th></tr>
-            </thead>
-            <tbody>
-              @for (line of current.lines; track line.id) {
-                <tr>
-                  <td data-label="Description">
-                    {{ line.description }}
-                    <span class="mobile-line-meta">
-                      {{ line.quantityMilli / 1000 }} ×
-                      {{ money(line.unitPriceCents) | currency: current.currency }}
-                    </span>
-                  </td>
-                  <td data-label="Qty">{{ line.quantityMilli / 1000 }}</td>
-                  <td data-label="VAT">{{ line.vatRateBasisPoints / 100 }}%</td>
-                  <td class="amount" data-label="Amount">{{ money(line.totalCents) | currency: current.currency }}</td>
-                </tr>
-              }
-            </tbody>
-          </table>
+        @if (current.discountTotalCents > 0) {
+        <div>
+          <span>Discount</span
+          ><strong
+            >{{ money(current.discountTotalCents) | currency: current.currency
+            }}</strong
+          >
         </div>
-
-        <div class="totals">
-          <div><span>Subtotal</span><strong>{{ money(current.subtotalCents) | currency: current.currency }}</strong></div>
-          @if (current.discountTotalCents > 0) {
-            <div><span>Discount</span><strong>{{ money(current.discountTotalCents) | currency: current.currency }}</strong></div>
-          }
-          <div><span>VAT</span><strong>{{ money(current.vatTotalCents) | currency: current.currency }}</strong></div>
-          <div class="grand-total"><span>Total</span><strong>{{ money(current.totalCents) | currency: current.currency }}</strong></div>
-          @if (current.outstandingCents !== current.totalCents) {
-            <div><span>Outstanding</span><strong>{{ money(current.outstandingCents) | currency: current.currency }}</strong></div>
-          }
-        </div>
-        @if (current.notes) {
-          <p class="notes"><strong>Notes:</strong> {{ current.notes }}</p>
         }
-      </section>
+        <div>
+          <span>VAT</span
+          ><strong
+            >{{ money(current.vatTotalCents) | currency: current.currency
+            }}</strong
+          >
+        </div>
+        <div class="grand-total">
+          <span>Total</span
+          ><strong
+            >{{ money(current.totalCents) | currency: current.currency
+            }}</strong
+          >
+        </div>
+        @if (current.outstandingCents !== current.totalCents) {
+        <div>
+          <span>Outstanding</span
+          ><strong
+            >{{ money(current.outstandingCents) | currency: current.currency
+            }}</strong
+          >
+        </div>
+        }
+      </div>
+      @if (current.notes) {
+      <p class="notes"><strong>Notes:</strong> {{ current.notes }}</p>
+      }
+    </section>
 
-      <section class="panel payment-panel">
-        <h2>Payment history</h2>
-        <p>Payment allocations will appear here when payment recording is added in Phase 3.</p>
-      </section>
-    </main>
-    <aside class="panel status-panel">
-      <p class="eyebrow">Status</p>
-      <strong class="status" [attr.data-status]="current.status">{{ statusLabel(current.status) }}</strong>
-      <p>Marking an invoice as sent currently updates its status; email delivery is not configured. Sent invoices are locked, so corrections should be handled by voiding and reissuing.</p>
-    </aside>
-  </div>
+    <section class="panel payment-panel">
+      <h2>Payment history</h2>
+      @if (current.paymentAllocations.length) { @for (allocation of
+      current.paymentAllocations; track allocation.id) {
+      <div class="payment-history-row">
+        <div>
+          <strong
+            >{{ money(allocation.amountCents) | currency: current.currency
+            }}</strong
+          >
+          @if (allocation.payment.reference) {
+          <p>{{ allocation.payment.reference }}</p>
+          }
+        </div>
+        <p>{{ allocation.payment.paymentDate | date: 'mediumDate' : 'UTC' }}</p>
+      </div>
+      } } @else {
+      <p>No payment allocations have been recorded for this invoice.</p>
+      }
+    </section>
+  </main>
+  <aside class="panel status-panel">
+    <p class="eyebrow">Status</p>
+    <strong class="status" [attr.data-status]="current.status"
+      >{{ statusLabel(current.status) }}</strong
+    >
+    <p>
+      Sending an invoice generates and emails a PDF when SMTP is configured,
+      then records the invoice as sent. Sent invoices are locked, so corrections
+      should be handled by voiding and reissuing.
+    </p>
+  </aside>
+</div>
 }

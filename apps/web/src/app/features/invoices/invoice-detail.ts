@@ -114,7 +114,11 @@ export class InvoiceDetail implements OnInit {
 
   protected voidInvoice(): void {
     const invoice = this.invoice();
-    if (!invoice || this.busy() || !window.confirm(`Void invoice ${invoice.invoiceNumber}?`)) {
+    if (
+      !invoice ||
+      this.busy() ||
+      !window.confirm(`Void invoice ${invoice.invoiceNumber}?`)
+    ) {
       return;
     }
 
@@ -170,7 +174,10 @@ export class InvoiceDetail implements OnInit {
   }
 
   private getErrorMessage(error: unknown): string {
-    if (error instanceof HttpErrorResponse && typeof error.error?.message === 'string') {
+    if (
+      error instanceof HttpErrorResponse &&
+      typeof error.error?.message === 'string'
+    ) {
       return error.error.message;
     }
     return 'The invoice request could not be completed. Please try again.';

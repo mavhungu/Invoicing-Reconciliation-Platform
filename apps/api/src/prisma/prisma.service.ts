@@ -29,11 +29,16 @@ export class PrismaService
   withTenant<T>(
     tenantId: string,
     operation: (transaction: Prisma.TransactionClient) => Promise<T>,
+    options?: {
+      maxWait?: number;
+      timeout?: number;
+      isolationLevel?: Prisma.TransactionIsolationLevel;
+    },
   ): Promise<T> {
     return this.$transaction(async (transaction) => {
       await transaction.$queryRaw`SELECT set_config('app.tenant_id', ${tenantId}, true)`;
       return operation(transaction);
-    });
+    }, options);
   }
 
   withUser<T>(

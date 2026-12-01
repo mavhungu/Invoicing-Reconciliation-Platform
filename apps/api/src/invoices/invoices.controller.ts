@@ -67,12 +67,7 @@ export class InvoicesController {
     @CurrentUser() user: AuthenticatedRequestUser,
     @Param('id', ParseUUIDPipe) invoiceId: string,
   ) {
-    return this.invoices.transition(
-      user.tenantId,
-      user.sub,
-      invoiceId,
-      'SENT',
-    );
+    return this.invoices.send(user.tenantId, user.sub, invoiceId);
   }
 
   @Post(':id/overdue')

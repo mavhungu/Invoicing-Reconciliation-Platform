@@ -40,6 +40,7 @@ jobs:
       AUTH_ACCESS_TOKEN_SECRET: ci-only-signing-secret-not-for-deployment-use
       AUTH_ACCESS_TOKEN_TTL_SECONDS: 600
       AUTH_REFRESH_TOKEN_TTL_DAYS: 30
+      RUN_PHASE2_DB_TESTS: true
 
     steps:
       - name: Check out repository
