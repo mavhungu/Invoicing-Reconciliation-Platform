@@ -85,4 +85,78 @@ databaseSuite('InvoicesService PostgreSQL integration', () => {
       Array.from({ length: count }, (_, index) => index + 1),
     );
   });
+
+  it('keeps invoice number sequences independent per tenant', async () => {
+    const createTenantAndCustomer = async (name: string) => {
+      const tenant = await prisma.tenant.create({
+        data: { name: `${name} ${randomUUID()}` },
+        select: { id: true },
+      });
+      const customer = await prisma.withTenant(tenant.id, (transaction) =>
+        transaction.customer.create({
+          data: { tenantId: tenant.id, name: `${name} customer` },
+          select: { id: true },
+        }),
+      );
+      return { tenantId: tenant.id, customerId: customer.id };
+    };
+    const firstTenant = await createTenantAndCustomer('Phase 2 first tenant');
+    const secondTenant = await createTenantAndCustomer('Phase 2 second tenant');
+
+    const createInvoice = (
+      tenantId: string,
+      customerId: string,
+      description: string,
+    ) =>
+      service.create(tenantId, actorId, {
+        customerId,
+        currency: 'ZAR',
+        dueDate: '2026-12-31',
+        lines: [
+          {
+            description,
+            quantityMilli: 1_000,
+            unitPriceCents: 1_000,
+            discountCents: 0,
+            vatRateBasisPoints: 0,
+          },
+        ],
+      });
+
+    const firstTenantInvoices = await Promise.all([
+      createInvoice(
+        firstTenant.tenantId,
+        firstTenant.customerId,
+        'First tenant item 1',
+      ),
+      createInvoice(
+        firstTenant.tenantId,
+        firstTenant.customerId,
+        'First tenant item 2',
+      ),
+    ]);
+    const secondTenantInvoices = await Promise.all([
+      createInvoice(
+        secondTenant.tenantId,
+        secondTenant.customerId,
+        'Second tenant item 1',
+      ),
+      createInvoice(
+        secondTenant.tenantId,
+        secondTenant.customerId,
+        'Second tenant item 2',
+      ),
+    ]);
+
+    expect(
+      firstTenantInvoices
+        .map((invoice) => invoice.invoiceNumber)
+        .sort(),
+    ).toEqual(['INV-000001', 'INV-000002']);
+    expect(
+      secondTenantInvoices
+        .map((invoice) => invoice.invoiceNumber)
+        .sort(),
+    ).toEqual(['INV-000001', 'INV-000002']);
+  });
 });

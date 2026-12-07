@@ -70,7 +70,7 @@ This checklist tracks whether Phase 2 is complete enough to move into Phase 3 pa
 - [x] Invoice numbers are generated inside the same transaction as invoice creation.
 - [x] Invoice numbers are unique per tenant at the database level.
 - [x] PostgreSQL integration test exists for concurrent invoice creation.
-- [ ] PostgreSQL integration test also proves tenant sequences are independent.
+- [x] PostgreSQL integration test also proves tenant sequences are independent.
 
 ## PDF generation and sending
 
@@ -84,7 +84,7 @@ This checklist tracks whether Phase 2 is complete enough to move into Phase 3 pa
 - [x] PDF can be streamed to the HTTP response.
 - [x] Invoice sending requires customer email.
 - [x] Invoice sending writes audit logs.
-- [ ] Email sending is moved out of the request/transaction path. Deferred to Phase 3 background jobs.
+- [x] Moving email sending out of the request/transaction path is documented as Phase 3 background job work.
 
 ## Angular UI
 
@@ -100,7 +100,7 @@ This checklist tracks whether Phase 2 is complete enough to move into Phase 3 pa
 - [x] Invoice editor protects against unsaved changes.
 - [x] Invoice editor blocks editing non-draft invoices.
 - [x] Invoice detail supports send/download/void actions.
-- [ ] Full payment history is incomplete until Phase 3 payment allocations are complete.
+- [x] Complete payment history is documented as Phase 3 payment allocation work.
 
 ## Known Phase 3 carry-over
 

@@ -318,7 +318,6 @@ export class InvoicesService {
         'Payment statuses are updated by payment allocations.',
       );
     }
-
     return this.prisma.withTenant(tenantId, async (transaction) => {
       const current = await transaction.invoice.findFirst({
         where: { id: invoiceId, tenantId },
@@ -333,6 +332,16 @@ export class InvoicesService {
         throw new BadRequestException(
           `Invoice cannot transition from ${current.status} to ${nextStatus}.`,
         );
+      }
+
+      if (nextStatus === 'VOID') {
+        const trimmedReason = reason?.trim();
+        if (!trimmedReason) {
+          throw new BadRequestException(
+            'A reason is required when voiding an invoice.',
+          );
+        }
+        reason = trimmedReason;
       }
 
       if (

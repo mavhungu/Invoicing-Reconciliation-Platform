@@ -77,7 +77,32 @@ The customer directory supports tenant-scoped create, search, edit, and soft arc
 
 Invoice actions are tenant-scoped and auditable. Drafts can be sent by email as PDF attachments when `SMTP_URL` and `SMTP_FROM` are configured; the send action serializes concurrent attempts and only changes the invoice to `SENT` after the SMTP server accepts the message. The invoice row remains locked while SMTP delivery is in progress (with a bounded timeout); SMTP cannot guarantee exactly-once delivery if the server accepts a message but its acknowledgement is lost. For higher volume, use a transactional outbox. Due invoices can be marked overdue, and non-paid invoices can be voided with a reason; payment status is reserved for payment allocations. Invoice PDFs are streamed and include available tenant bank details. SMTP settings can point to a development service such as Ethereal or Mailtrap.
 
-Phase 2 migrations include `prisma/migrations/20261106130000_customers_invoices` and `prisma/migrations/20261106140000_invoice_issue_date_default`. Validate and apply migrations only after configuring the intended PostgreSQL database; do not point `db:migrate` at a production database without a reviewed deployment plan. The API test suite includes an opt-in PostgreSQL concurrency test for invoice numbering. It is enabled in CI against its disposable PostgreSQL service; when running it locally, use a dedicated database whose name ends in `_test` and set `RUN_PHASE2_DB_TESTS=true`.
+Phase 2 migrations include `prisma/migrations/20261106130000_customers_invoices` and `prisma/migrations/20261106140000_invoice_issue_date_default`. Validate and apply migrations only after configuring the intended PostgreSQL database; do not point `db:migrate` at a production database without a reviewed deployment plan. The API test suite includes opt-in PostgreSQL integration tests for invoice numbering. They are enabled in CI against its disposable PostgreSQL service; when running them locally, use a dedicated database whose name ends in `_test` and run `npm run test:phase2:db`.
+
+## Phase 2 verification: Customers and invoices
+
+Phase 2 is considered functionally complete when the following pass:
+
+```bash
+npm run db:validate
+npx nx test shared
+npx nx test api
+```
+
+For the opt-in PostgreSQL invoice-numbering tests, configure `DATABASE_URL` to use a dedicated database ending in `_test`, then run:
+
+```bash
+npm run test:phase2:db
+```
+
+Phase 2 intentionally carries the following work into Phase 3:
+
+- asynchronous invoice email delivery through background jobs;
+- payment allocation-driven invoice status updates;
+- complete payment history display;
+- overdue detection automation;
+- recurring invoice generation;
+- reminder email scheduling.
 
 ### Phase 2 implementation notes
 

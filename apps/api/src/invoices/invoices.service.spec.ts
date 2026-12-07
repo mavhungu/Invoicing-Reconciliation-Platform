@@ -347,6 +347,27 @@ describe('InvoicesService', () => {
     expect(transaction.invoiceLine.deleteMany).not.toHaveBeenCalled();
   });
 
+  it('rejects a void without a reason', async () => {
+    transaction.invoice.findFirst.mockResolvedValue({
+      id: invoiceId,
+      status: InvoiceStatus.SENT,
+      dueDate: new Date('2026-12-01T00:00:00.000Z'),
+    });
+
+    await expect(
+      service.transition(
+        tenantId,
+        actorId,
+        invoiceId,
+        InvoiceStatus.VOID,
+        '   ',
+      ),
+    ).rejects.toThrow(
+      'A reason is required when voiding an invoice.',
+    );
+    expect(transaction.invoice.updateMany).not.toHaveBeenCalled();
+  });
+
   it.each([
     ['DRAFT', 'SENT'],
     ['DRAFT', 'VOID'],
@@ -367,7 +388,13 @@ describe('InvoicesService', () => {
       status: InvoiceStatus[to],
     });
 
-    await service.transition(tenantId, actorId, invoiceId, to);
+    await service.transition(
+      tenantId,
+      actorId,
+      invoiceId,
+      to,
+      to === InvoiceStatus.VOID ? 'Lifecycle test void' : undefined,
+    );
 
     expect(transaction.invoice.updateMany).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -397,7 +424,13 @@ describe('InvoicesService', () => {
     });
 
     await expect(
-      service.transition(tenantId, actorId, invoiceId, to),
+      service.transition(
+        tenantId,
+        actorId,
+        invoiceId,
+        to,
+        to === InvoiceStatus.VOID ? 'Lifecycle test void' : undefined,
+      ),
     ).rejects.toThrow(BadRequestException);
     expect(transaction.invoice.updateMany).not.toHaveBeenCalled();
   });

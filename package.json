@@ -5,6 +5,7 @@
   "scripts": {
     "build": "nx run-many -t build --projects=api,shared,web",
     "test": "nx run-many -t test --projects=api,shared,web",
+    "test:phase2:db": "cross-env RUN_PHASE2_DB_TESTS=true nx test api --runTestsByPath src/invoices/invoices.database.spec.ts",
     "db:validate": "prisma validate",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
@@ -73,6 +74,7 @@
     "@types/pdfkit": "^0.17.7",
     "@typescript-eslint/utils": "^8.58.0",
     "angular-eslint": "^22.5.0",
+    "cross-env": "^10.1.0",
     "eslint": "^9.8.0",
     "eslint-config-prettier": "^10.0.0",
     "eslint-plugin-playwright": "^1.6.2",
