@@ -278,20 +278,21 @@ Each phase has **tasks**, **deliverables**, and an **exit checklist**. Do not st
 
 **Tasks**
 
-- [ ] Payments and **payment_allocations** (partial payments, one payment across several invoices)
-- [ ] Automatic invoice status updates from allocations
-- [ ] Recurring invoices via BullMQ scheduled jobs
-- [ ] Overdue detection and reminder emails via jobs, with retry and failure handling
-- [ ] Bank accounts module (per-tenant accounts)
-- [ ] Angular: record payment, allocation UI, recurring invoice setup
+- [x] Payments and **payment_allocations** (partial payments, one payment across several invoices)
+- [x] Automatic invoice status updates from allocations
+- [x] Recurring invoices via BullMQ scheduled jobs
+- [x] Overdue detection and reminder emails via jobs, with retry and failure handling
+- [x] Bank accounts module (per-tenant accounts)
+- [x] Angular: record payment and allocation UI
+- [x] Angular: recurring invoice setup
 
 **Deliverables:** manual payments work end to end; recurring invoices and reminders run in the background.
 
 **Exit checklist**
 
-- [ ] Over-allocation is prevented
-- [ ] Jobs are idempotent (re-running never double-sends or double-creates)
-- [ ] Reminder schedule configurable per tenant
+- [x] Over-allocation is prevented
+- [x] Jobs are idempotent (re-running never double-sends or double-creates)
+- [x] Reminder schedule configurable per tenant
 
 ---
 

@@ -10,4 +10,5 @@ export * from './lib/types/currency-code.type';
 export * from './lib/types/money.type';
 export * from './lib/types/vat-rate.type';
 export * from './lib/utils/calculate-invoice-totals';
+export * from './lib/utils/calculate-next-recurring-date';
 export * from './lib/utils/parse-decimal-units';

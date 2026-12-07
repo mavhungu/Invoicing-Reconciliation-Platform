@@ -20,8 +20,18 @@ export type TenantModel = runtime.Types.Result.DefaultSelection<Prisma.$TenantPa
 
 export type AggregateTenant = {
   _count: TenantCountAggregateOutputType | null
+  _avg: TenantAvgAggregateOutputType | null
+  _sum: TenantSumAggregateOutputType | null
   _min: TenantMinAggregateOutputType | null
   _max: TenantMaxAggregateOutputType | null
+}
+
+export type TenantAvgAggregateOutputType = {
+  reminderDays: number | null
+}
+
+export type TenantSumAggregateOutputType = {
+  reminderDays: number[]
 }
 
 export type TenantMinAggregateOutputType = {
@@ -48,9 +58,18 @@ export type TenantCountAggregateOutputType = {
   bankDetails: number
   createdAt: number
   updatedAt: number
+  reminderDays: number
   _all: number
 }
 
+
+export type TenantAvgAggregateInputType = {
+  reminderDays?: true
+}
+
+export type TenantSumAggregateInputType = {
+  reminderDays?: true
+}
 
 export type TenantMinAggregateInputType = {
   id?: true
@@ -76,6 +95,7 @@ export type TenantCountAggregateInputType = {
   bankDetails?: true
   createdAt?: true
   updatedAt?: true
+  reminderDays?: true
   _all?: true
 }
 
@@ -117,6 +137,18 @@ export type TenantAggregateArgs<ExtArgs extends runtime.Types.Extensions.Interna
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: TenantAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: TenantSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: TenantMinAggregateInputType
@@ -147,6 +179,8 @@ export type TenantGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   _count?: TenantCountAggregateInputType | true
+  _avg?: TenantAvgAggregateInputType
+  _sum?: TenantSumAggregateInputType
   _min?: TenantMinAggregateInputType
   _max?: TenantMaxAggregateInputType
 }
@@ -159,7 +193,10 @@ export type TenantGroupByOutputType = {
   bankDetails: runtime.JsonValue | null
   createdAt: Date
   updatedAt: Date
+  reminderDays: number[]
   _count: TenantCountAggregateOutputType | null
+  _avg: TenantAvgAggregateOutputType | null
+  _sum: TenantSumAggregateOutputType | null
   _min: TenantMinAggregateOutputType | null
   _max: TenantMaxAggregateOutputType | null
 }
@@ -190,6 +227,7 @@ export type TenantWhereInput = {
   bankDetails?: Prisma.JsonNullableFilter<"Tenant">
   createdAt?: Prisma.DateTimeFilter<"Tenant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Tenant"> | Date | string
+  reminderDays?: Prisma.IntNullableListFilter<"Tenant">
   memberships?: Prisma.MembershipListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
   refreshTokens?: Prisma.RefreshTokenListRelationFilter
@@ -199,6 +237,10 @@ export type TenantWhereInput = {
   invoiceLines?: Prisma.InvoiceLineListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   paymentAllocations?: Prisma.PaymentAllocationListRelationFilter
+  recurringInvoices?: Prisma.RecurringInvoiceListRelationFilter
+  recurringRuns?: Prisma.RecurringInvoiceRunListRelationFilter
+  reminderLogs?: Prisma.ReminderLogListRelationFilter
+  bankAccounts?: Prisma.BankAccountListRelationFilter
 }
 
 export type TenantOrderByWithRelationInput = {
@@ -209,6 +251,7 @@ export type TenantOrderByWithRelationInput = {
   bankDetails?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  reminderDays?: Prisma.SortOrder
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   refreshTokens?: Prisma.RefreshTokenOrderByRelationAggregateInput
@@ -218,6 +261,10 @@ export type TenantOrderByWithRelationInput = {
   invoiceLines?: Prisma.InvoiceLineOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
   paymentAllocations?: Prisma.PaymentAllocationOrderByRelationAggregateInput
+  recurringInvoices?: Prisma.RecurringInvoiceOrderByRelationAggregateInput
+  recurringRuns?: Prisma.RecurringInvoiceRunOrderByRelationAggregateInput
+  reminderLogs?: Prisma.ReminderLogOrderByRelationAggregateInput
+  bankAccounts?: Prisma.BankAccountOrderByRelationAggregateInput
 }
 
 export type TenantWhereUniqueInput = Prisma.AtLeast<{
@@ -231,6 +278,7 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   bankDetails?: Prisma.JsonNullableFilter<"Tenant">
   createdAt?: Prisma.DateTimeFilter<"Tenant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Tenant"> | Date | string
+  reminderDays?: Prisma.IntNullableListFilter<"Tenant">
   memberships?: Prisma.MembershipListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
   refreshTokens?: Prisma.RefreshTokenListRelationFilter
@@ -240,6 +288,10 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   invoiceLines?: Prisma.InvoiceLineListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   paymentAllocations?: Prisma.PaymentAllocationListRelationFilter
+  recurringInvoices?: Prisma.RecurringInvoiceListRelationFilter
+  recurringRuns?: Prisma.RecurringInvoiceRunListRelationFilter
+  reminderLogs?: Prisma.ReminderLogListRelationFilter
+  bankAccounts?: Prisma.BankAccountListRelationFilter
 }, "id">
 
 export type TenantOrderByWithAggregationInput = {
@@ -250,9 +302,12 @@ export type TenantOrderByWithAggregationInput = {
   bankDetails?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  reminderDays?: Prisma.SortOrder
   _count?: Prisma.TenantCountOrderByAggregateInput
+  _avg?: Prisma.TenantAvgOrderByAggregateInput
   _max?: Prisma.TenantMaxOrderByAggregateInput
   _min?: Prisma.TenantMinOrderByAggregateInput
+  _sum?: Prisma.TenantSumOrderByAggregateInput
 }
 
 export type TenantScalarWhereWithAggregatesInput = {
@@ -266,6 +321,7 @@ export type TenantScalarWhereWithAggregatesInput = {
   bankDetails?: Prisma.JsonNullableWithAggregatesFilter<"Tenant">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Tenant"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Tenant"> | Date | string
+  reminderDays?: Prisma.IntNullableListFilter<"Tenant">
 }
 
 export type TenantCreateInput = {
@@ -276,6 +332,7 @@ export type TenantCreateInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutActiveTenantInput
@@ -285,6 +342,10 @@ export type TenantCreateInput = {
   invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateInput = {
@@ -295,6 +356,7 @@ export type TenantUncheckedCreateInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutActiveTenantInput
@@ -304,6 +366,10 @@ export type TenantUncheckedCreateInput = {
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUpdateInput = {
@@ -314,6 +380,7 @@ export type TenantUpdateInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutActiveTenantNestedInput
@@ -323,6 +390,10 @@ export type TenantUpdateInput = {
   invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateInput = {
@@ -333,6 +404,7 @@ export type TenantUncheckedUpdateInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutActiveTenantNestedInput
@@ -342,6 +414,10 @@ export type TenantUncheckedUpdateInput = {
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateManyInput = {
@@ -352,6 +428,7 @@ export type TenantCreateManyInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
 }
 
 export type TenantUpdateManyMutationInput = {
@@ -362,6 +439,7 @@ export type TenantUpdateManyMutationInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
 }
 
 export type TenantUncheckedUpdateManyInput = {
@@ -372,6 +450,15 @@ export type TenantUncheckedUpdateManyInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
+}
+
+export type IntNullableListFilter<$PrismaModel = never> = {
+  equals?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  has?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  hasEvery?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  hasSome?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type TenantCountOrderByAggregateInput = {
@@ -382,6 +469,11 @@ export type TenantCountOrderByAggregateInput = {
   bankDetails?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  reminderDays?: Prisma.SortOrder
+}
+
+export type TenantAvgOrderByAggregateInput = {
+  reminderDays?: Prisma.SortOrder
 }
 
 export type TenantMaxOrderByAggregateInput = {
@@ -400,9 +492,17 @@ export type TenantMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type TenantSumOrderByAggregateInput = {
+  reminderDays?: Prisma.SortOrder
+}
+
 export type TenantScalarRelationFilter = {
   is?: Prisma.TenantWhereInput
   isNot?: Prisma.TenantWhereInput
+}
+
+export type TenantCreatereminderDaysInput = {
+  set: number[]
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -415,6 +515,11 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type TenantUpdatereminderDaysInput = {
+  set?: number[]
+  push?: number | number[]
 }
 
 export type TenantCreateNestedOneWithoutMembershipsInput = {
@@ -543,6 +648,62 @@ export type TenantUpdateOneRequiredWithoutPaymentAllocationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutPaymentAllocationsInput, Prisma.TenantUpdateWithoutPaymentAllocationsInput>, Prisma.TenantUncheckedUpdateWithoutPaymentAllocationsInput>
 }
 
+export type TenantCreateNestedOneWithoutRecurringInvoicesInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutRecurringInvoicesInput, Prisma.TenantUncheckedCreateWithoutRecurringInvoicesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutRecurringInvoicesInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutRecurringInvoicesNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutRecurringInvoicesInput, Prisma.TenantUncheckedCreateWithoutRecurringInvoicesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutRecurringInvoicesInput
+  upsert?: Prisma.TenantUpsertWithoutRecurringInvoicesInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutRecurringInvoicesInput, Prisma.TenantUpdateWithoutRecurringInvoicesInput>, Prisma.TenantUncheckedUpdateWithoutRecurringInvoicesInput>
+}
+
+export type TenantCreateNestedOneWithoutRecurringRunsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutRecurringRunsInput, Prisma.TenantUncheckedCreateWithoutRecurringRunsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutRecurringRunsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutRecurringRunsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutRecurringRunsInput, Prisma.TenantUncheckedCreateWithoutRecurringRunsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutRecurringRunsInput
+  upsert?: Prisma.TenantUpsertWithoutRecurringRunsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutRecurringRunsInput, Prisma.TenantUpdateWithoutRecurringRunsInput>, Prisma.TenantUncheckedUpdateWithoutRecurringRunsInput>
+}
+
+export type TenantCreateNestedOneWithoutReminderLogsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutReminderLogsInput, Prisma.TenantUncheckedCreateWithoutReminderLogsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutReminderLogsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutReminderLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutReminderLogsInput, Prisma.TenantUncheckedCreateWithoutReminderLogsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutReminderLogsInput
+  upsert?: Prisma.TenantUpsertWithoutReminderLogsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutReminderLogsInput, Prisma.TenantUpdateWithoutReminderLogsInput>, Prisma.TenantUncheckedUpdateWithoutReminderLogsInput>
+}
+
+export type TenantCreateNestedOneWithoutBankAccountsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutBankAccountsInput, Prisma.TenantUncheckedCreateWithoutBankAccountsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutBankAccountsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutBankAccountsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutBankAccountsInput, Prisma.TenantUncheckedCreateWithoutBankAccountsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutBankAccountsInput
+  upsert?: Prisma.TenantUpsertWithoutBankAccountsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutBankAccountsInput, Prisma.TenantUpdateWithoutBankAccountsInput>, Prisma.TenantUncheckedUpdateWithoutBankAccountsInput>
+}
+
 export type TenantCreateWithoutMembershipsInput = {
   id?: string
   name: string
@@ -551,6 +712,7 @@ export type TenantCreateWithoutMembershipsInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutActiveTenantInput
   customers?: Prisma.CustomerCreateNestedManyWithoutTenantInput
@@ -559,6 +721,10 @@ export type TenantCreateWithoutMembershipsInput = {
   invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutMembershipsInput = {
@@ -569,6 +735,7 @@ export type TenantUncheckedCreateWithoutMembershipsInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutActiveTenantInput
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutTenantInput
@@ -577,6 +744,10 @@ export type TenantUncheckedCreateWithoutMembershipsInput = {
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutMembershipsInput = {
@@ -603,6 +774,7 @@ export type TenantUpdateWithoutMembershipsInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutActiveTenantNestedInput
   customers?: Prisma.CustomerUpdateManyWithoutTenantNestedInput
@@ -611,6 +783,10 @@ export type TenantUpdateWithoutMembershipsInput = {
   invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutMembershipsInput = {
@@ -621,6 +797,7 @@ export type TenantUncheckedUpdateWithoutMembershipsInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutActiveTenantNestedInput
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutTenantNestedInput
@@ -629,6 +806,10 @@ export type TenantUncheckedUpdateWithoutMembershipsInput = {
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutAuditLogsInput = {
@@ -639,6 +820,7 @@ export type TenantCreateWithoutAuditLogsInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutActiveTenantInput
   customers?: Prisma.CustomerCreateNestedManyWithoutTenantInput
@@ -647,6 +829,10 @@ export type TenantCreateWithoutAuditLogsInput = {
   invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutAuditLogsInput = {
@@ -657,6 +843,7 @@ export type TenantUncheckedCreateWithoutAuditLogsInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutActiveTenantInput
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutTenantInput
@@ -665,6 +852,10 @@ export type TenantUncheckedCreateWithoutAuditLogsInput = {
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutAuditLogsInput = {
@@ -691,6 +882,7 @@ export type TenantUpdateWithoutAuditLogsInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutActiveTenantNestedInput
   customers?: Prisma.CustomerUpdateManyWithoutTenantNestedInput
@@ -699,6 +891,10 @@ export type TenantUpdateWithoutAuditLogsInput = {
   invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutAuditLogsInput = {
@@ -709,6 +905,7 @@ export type TenantUncheckedUpdateWithoutAuditLogsInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutActiveTenantNestedInput
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutTenantNestedInput
@@ -717,6 +914,10 @@ export type TenantUncheckedUpdateWithoutAuditLogsInput = {
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutRefreshTokensInput = {
@@ -727,6 +928,7 @@ export type TenantCreateWithoutRefreshTokensInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   customers?: Prisma.CustomerCreateNestedManyWithoutTenantInput
@@ -735,6 +937,10 @@ export type TenantCreateWithoutRefreshTokensInput = {
   invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutRefreshTokensInput = {
@@ -745,6 +951,7 @@ export type TenantUncheckedCreateWithoutRefreshTokensInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutTenantInput
@@ -753,6 +960,10 @@ export type TenantUncheckedCreateWithoutRefreshTokensInput = {
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutRefreshTokensInput = {
@@ -779,6 +990,7 @@ export type TenantUpdateWithoutRefreshTokensInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   customers?: Prisma.CustomerUpdateManyWithoutTenantNestedInput
@@ -787,6 +999,10 @@ export type TenantUpdateWithoutRefreshTokensInput = {
   invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutRefreshTokensInput = {
@@ -797,6 +1013,7 @@ export type TenantUncheckedUpdateWithoutRefreshTokensInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutTenantNestedInput
@@ -805,6 +1022,10 @@ export type TenantUncheckedUpdateWithoutRefreshTokensInput = {
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutCustomersInput = {
@@ -815,6 +1036,7 @@ export type TenantCreateWithoutCustomersInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutActiveTenantInput
@@ -823,6 +1045,10 @@ export type TenantCreateWithoutCustomersInput = {
   invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutCustomersInput = {
@@ -833,6 +1059,7 @@ export type TenantUncheckedCreateWithoutCustomersInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutActiveTenantInput
@@ -841,6 +1068,10 @@ export type TenantUncheckedCreateWithoutCustomersInput = {
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutCustomersInput = {
@@ -867,6 +1098,7 @@ export type TenantUpdateWithoutCustomersInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutActiveTenantNestedInput
@@ -875,6 +1107,10 @@ export type TenantUpdateWithoutCustomersInput = {
   invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutCustomersInput = {
@@ -885,6 +1121,7 @@ export type TenantUncheckedUpdateWithoutCustomersInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutActiveTenantNestedInput
@@ -893,6 +1130,10 @@ export type TenantUncheckedUpdateWithoutCustomersInput = {
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutInvoiceCounterInput = {
@@ -903,6 +1144,7 @@ export type TenantCreateWithoutInvoiceCounterInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutActiveTenantInput
@@ -911,6 +1153,10 @@ export type TenantCreateWithoutInvoiceCounterInput = {
   invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutInvoiceCounterInput = {
@@ -921,6 +1167,7 @@ export type TenantUncheckedCreateWithoutInvoiceCounterInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutActiveTenantInput
@@ -929,6 +1176,10 @@ export type TenantUncheckedCreateWithoutInvoiceCounterInput = {
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutInvoiceCounterInput = {
@@ -955,6 +1206,7 @@ export type TenantUpdateWithoutInvoiceCounterInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutActiveTenantNestedInput
@@ -963,6 +1215,10 @@ export type TenantUpdateWithoutInvoiceCounterInput = {
   invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutInvoiceCounterInput = {
@@ -973,6 +1229,7 @@ export type TenantUncheckedUpdateWithoutInvoiceCounterInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutActiveTenantNestedInput
@@ -981,6 +1238,10 @@ export type TenantUncheckedUpdateWithoutInvoiceCounterInput = {
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutInvoicesInput = {
@@ -991,6 +1252,7 @@ export type TenantCreateWithoutInvoicesInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutActiveTenantInput
@@ -999,6 +1261,10 @@ export type TenantCreateWithoutInvoicesInput = {
   invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutInvoicesInput = {
@@ -1009,6 +1275,7 @@ export type TenantUncheckedCreateWithoutInvoicesInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutActiveTenantInput
@@ -1017,6 +1284,10 @@ export type TenantUncheckedCreateWithoutInvoicesInput = {
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutInvoicesInput = {
@@ -1043,6 +1314,7 @@ export type TenantUpdateWithoutInvoicesInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutActiveTenantNestedInput
@@ -1051,6 +1323,10 @@ export type TenantUpdateWithoutInvoicesInput = {
   invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutInvoicesInput = {
@@ -1061,6 +1337,7 @@ export type TenantUncheckedUpdateWithoutInvoicesInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutActiveTenantNestedInput
@@ -1069,6 +1346,10 @@ export type TenantUncheckedUpdateWithoutInvoicesInput = {
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutInvoiceLinesInput = {
@@ -1079,6 +1360,7 @@ export type TenantCreateWithoutInvoiceLinesInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutActiveTenantInput
@@ -1087,6 +1369,10 @@ export type TenantCreateWithoutInvoiceLinesInput = {
   invoiceCounter?: Prisma.InvoiceCounterCreateNestedOneWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutInvoiceLinesInput = {
@@ -1097,6 +1383,7 @@ export type TenantUncheckedCreateWithoutInvoiceLinesInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutActiveTenantInput
@@ -1105,6 +1392,10 @@ export type TenantUncheckedCreateWithoutInvoiceLinesInput = {
   invoiceCounter?: Prisma.InvoiceCounterUncheckedCreateNestedOneWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutInvoiceLinesInput = {
@@ -1131,6 +1422,7 @@ export type TenantUpdateWithoutInvoiceLinesInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutActiveTenantNestedInput
@@ -1139,6 +1431,10 @@ export type TenantUpdateWithoutInvoiceLinesInput = {
   invoiceCounter?: Prisma.InvoiceCounterUpdateOneWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutInvoiceLinesInput = {
@@ -1149,6 +1445,7 @@ export type TenantUncheckedUpdateWithoutInvoiceLinesInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutActiveTenantNestedInput
@@ -1157,6 +1454,10 @@ export type TenantUncheckedUpdateWithoutInvoiceLinesInput = {
   invoiceCounter?: Prisma.InvoiceCounterUncheckedUpdateOneWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutPaymentsInput = {
@@ -1167,6 +1468,7 @@ export type TenantCreateWithoutPaymentsInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutActiveTenantInput
@@ -1175,6 +1477,10 @@ export type TenantCreateWithoutPaymentsInput = {
   invoiceCounter?: Prisma.InvoiceCounterCreateNestedOneWithoutTenantInput
   invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutPaymentsInput = {
@@ -1185,6 +1491,7 @@ export type TenantUncheckedCreateWithoutPaymentsInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutActiveTenantInput
@@ -1193,6 +1500,10 @@ export type TenantUncheckedCreateWithoutPaymentsInput = {
   invoiceCounter?: Prisma.InvoiceCounterUncheckedCreateNestedOneWithoutTenantInput
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTenantInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutPaymentsInput = {
@@ -1219,6 +1530,7 @@ export type TenantUpdateWithoutPaymentsInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutActiveTenantNestedInput
@@ -1227,6 +1539,10 @@ export type TenantUpdateWithoutPaymentsInput = {
   invoiceCounter?: Prisma.InvoiceCounterUpdateOneWithoutTenantNestedInput
   invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutPaymentsInput = {
@@ -1237,6 +1553,7 @@ export type TenantUncheckedUpdateWithoutPaymentsInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutActiveTenantNestedInput
@@ -1245,6 +1562,10 @@ export type TenantUncheckedUpdateWithoutPaymentsInput = {
   invoiceCounter?: Prisma.InvoiceCounterUncheckedUpdateOneWithoutTenantNestedInput
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTenantNestedInput
   paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutPaymentAllocationsInput = {
@@ -1255,6 +1576,7 @@ export type TenantCreateWithoutPaymentAllocationsInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutActiveTenantInput
@@ -1263,6 +1585,10 @@ export type TenantCreateWithoutPaymentAllocationsInput = {
   invoiceCounter?: Prisma.InvoiceCounterCreateNestedOneWithoutTenantInput
   invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutPaymentAllocationsInput = {
@@ -1273,6 +1599,7 @@ export type TenantUncheckedCreateWithoutPaymentAllocationsInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutActiveTenantInput
@@ -1281,6 +1608,10 @@ export type TenantUncheckedCreateWithoutPaymentAllocationsInput = {
   invoiceCounter?: Prisma.InvoiceCounterUncheckedCreateNestedOneWithoutTenantInput
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutPaymentAllocationsInput = {
@@ -1307,6 +1638,7 @@ export type TenantUpdateWithoutPaymentAllocationsInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutActiveTenantNestedInput
@@ -1315,6 +1647,10 @@ export type TenantUpdateWithoutPaymentAllocationsInput = {
   invoiceCounter?: Prisma.InvoiceCounterUpdateOneWithoutTenantNestedInput
   invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutPaymentAllocationsInput = {
@@ -1325,6 +1661,7 @@ export type TenantUncheckedUpdateWithoutPaymentAllocationsInput = {
   bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutActiveTenantNestedInput
@@ -1333,6 +1670,442 @@ export type TenantUncheckedUpdateWithoutPaymentAllocationsInput = {
   invoiceCounter?: Prisma.InvoiceCounterUncheckedUpdateOneWithoutTenantNestedInput
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutRecurringInvoicesInput = {
+  id?: string
+  name: string
+  taxNumber?: string | null
+  address?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutActiveTenantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceCounter?: Prisma.InvoiceCounterCreateNestedOneWithoutTenantInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutRecurringInvoicesInput = {
+  id?: string
+  name: string
+  taxNumber?: string | null
+  address?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutActiveTenantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceCounter?: Prisma.InvoiceCounterUncheckedCreateNestedOneWithoutTenantInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutRecurringInvoicesInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutRecurringInvoicesInput, Prisma.TenantUncheckedCreateWithoutRecurringInvoicesInput>
+}
+
+export type TenantUpsertWithoutRecurringInvoicesInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutRecurringInvoicesInput, Prisma.TenantUncheckedUpdateWithoutRecurringInvoicesInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutRecurringInvoicesInput, Prisma.TenantUncheckedCreateWithoutRecurringInvoicesInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutRecurringInvoicesInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutRecurringInvoicesInput, Prisma.TenantUncheckedUpdateWithoutRecurringInvoicesInput>
+}
+
+export type TenantUpdateWithoutRecurringInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutActiveTenantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceCounter?: Prisma.InvoiceCounterUpdateOneWithoutTenantNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutRecurringInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutActiveTenantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceCounter?: Prisma.InvoiceCounterUncheckedUpdateOneWithoutTenantNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutRecurringRunsInput = {
+  id?: string
+  name: string
+  taxNumber?: string | null
+  address?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutActiveTenantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceCounter?: Prisma.InvoiceCounterCreateNestedOneWithoutTenantInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutRecurringRunsInput = {
+  id?: string
+  name: string
+  taxNumber?: string | null
+  address?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutActiveTenantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceCounter?: Prisma.InvoiceCounterUncheckedCreateNestedOneWithoutTenantInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutRecurringRunsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutRecurringRunsInput, Prisma.TenantUncheckedCreateWithoutRecurringRunsInput>
+}
+
+export type TenantUpsertWithoutRecurringRunsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutRecurringRunsInput, Prisma.TenantUncheckedUpdateWithoutRecurringRunsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutRecurringRunsInput, Prisma.TenantUncheckedCreateWithoutRecurringRunsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutRecurringRunsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutRecurringRunsInput, Prisma.TenantUncheckedUpdateWithoutRecurringRunsInput>
+}
+
+export type TenantUpdateWithoutRecurringRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutActiveTenantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceCounter?: Prisma.InvoiceCounterUpdateOneWithoutTenantNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutRecurringRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutActiveTenantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceCounter?: Prisma.InvoiceCounterUncheckedUpdateOneWithoutTenantNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutReminderLogsInput = {
+  id?: string
+  name: string
+  taxNumber?: string | null
+  address?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutActiveTenantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceCounter?: Prisma.InvoiceCounterCreateNestedOneWithoutTenantInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutReminderLogsInput = {
+  id?: string
+  name: string
+  taxNumber?: string | null
+  address?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutActiveTenantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceCounter?: Prisma.InvoiceCounterUncheckedCreateNestedOneWithoutTenantInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedCreateNestedManyWithoutTenantInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutReminderLogsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutReminderLogsInput, Prisma.TenantUncheckedCreateWithoutReminderLogsInput>
+}
+
+export type TenantUpsertWithoutReminderLogsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutReminderLogsInput, Prisma.TenantUncheckedUpdateWithoutReminderLogsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutReminderLogsInput, Prisma.TenantUncheckedCreateWithoutReminderLogsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutReminderLogsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutReminderLogsInput, Prisma.TenantUncheckedUpdateWithoutReminderLogsInput>
+}
+
+export type TenantUpdateWithoutReminderLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutActiveTenantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceCounter?: Prisma.InvoiceCounterUpdateOneWithoutTenantNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutReminderLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutActiveTenantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceCounter?: Prisma.InvoiceCounterUncheckedUpdateOneWithoutTenantNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedUpdateManyWithoutTenantNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutBankAccountsInput = {
+  id?: string
+  name: string
+  taxNumber?: string | null
+  address?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutActiveTenantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  invoiceCounter?: Prisma.InvoiceCounterCreateNestedOneWithoutTenantInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutBankAccountsInput = {
+  id?: string
+  name: string
+  taxNumber?: string | null
+  address?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  reminderDays?: Prisma.TenantCreatereminderDaysInput | number[]
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutActiveTenantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  invoiceCounter?: Prisma.InvoiceCounterUncheckedCreateNestedOneWithoutTenantInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutTenantInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedCreateNestedManyWithoutTenantInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutBankAccountsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutBankAccountsInput, Prisma.TenantUncheckedCreateWithoutBankAccountsInput>
+}
+
+export type TenantUpsertWithoutBankAccountsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutBankAccountsInput, Prisma.TenantUncheckedUpdateWithoutBankAccountsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutBankAccountsInput, Prisma.TenantUncheckedCreateWithoutBankAccountsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutBankAccountsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutBankAccountsInput, Prisma.TenantUncheckedUpdateWithoutBankAccountsInput>
+}
+
+export type TenantUpdateWithoutBankAccountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutActiveTenantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  invoiceCounter?: Prisma.InvoiceCounterUpdateOneWithoutTenantNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutBankAccountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bankDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reminderDays?: Prisma.TenantUpdatereminderDaysInput | number[]
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutActiveTenantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  invoiceCounter?: Prisma.InvoiceCounterUncheckedUpdateOneWithoutTenantNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutTenantNestedInput
+  recurringInvoices?: Prisma.RecurringInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  recurringRuns?: Prisma.RecurringInvoiceRunUncheckedUpdateManyWithoutTenantNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 
@@ -1349,6 +2122,10 @@ export type TenantCountOutputType = {
   invoiceLines: number
   payments: number
   paymentAllocations: number
+  recurringInvoices: number
+  recurringRuns: number
+  reminderLogs: number
+  bankAccounts: number
 }
 
 export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1360,6 +2137,10 @@ export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   invoiceLines?: boolean | TenantCountOutputTypeCountInvoiceLinesArgs
   payments?: boolean | TenantCountOutputTypeCountPaymentsArgs
   paymentAllocations?: boolean | TenantCountOutputTypeCountPaymentAllocationsArgs
+  recurringInvoices?: boolean | TenantCountOutputTypeCountRecurringInvoicesArgs
+  recurringRuns?: boolean | TenantCountOutputTypeCountRecurringRunsArgs
+  reminderLogs?: boolean | TenantCountOutputTypeCountReminderLogsArgs
+  bankAccounts?: boolean | TenantCountOutputTypeCountBankAccountsArgs
 }
 
 /**
@@ -1428,6 +2209,34 @@ export type TenantCountOutputTypeCountPaymentAllocationsArgs<ExtArgs extends run
   where?: Prisma.PaymentAllocationWhereInput
 }
 
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountRecurringInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RecurringInvoiceWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountRecurringRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RecurringInvoiceRunWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountReminderLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReminderLogWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountBankAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BankAccountWhereInput
+}
+
 
 export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1437,6 +2246,7 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   bankDetails?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  reminderDays?: boolean
   memberships?: boolean | Prisma.Tenant$membershipsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.Tenant$auditLogsArgs<ExtArgs>
   refreshTokens?: boolean | Prisma.Tenant$refreshTokensArgs<ExtArgs>
@@ -1446,6 +2256,10 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   invoiceLines?: boolean | Prisma.Tenant$invoiceLinesArgs<ExtArgs>
   payments?: boolean | Prisma.Tenant$paymentsArgs<ExtArgs>
   paymentAllocations?: boolean | Prisma.Tenant$paymentAllocationsArgs<ExtArgs>
+  recurringInvoices?: boolean | Prisma.Tenant$recurringInvoicesArgs<ExtArgs>
+  recurringRuns?: boolean | Prisma.Tenant$recurringRunsArgs<ExtArgs>
+  reminderLogs?: boolean | Prisma.Tenant$reminderLogsArgs<ExtArgs>
+  bankAccounts?: boolean | Prisma.Tenant$bankAccountsArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tenant"]>
 
@@ -1457,6 +2271,7 @@ export type TenantSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   bankDetails?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  reminderDays?: boolean
 }, ExtArgs["result"]["tenant"]>
 
 export type TenantSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1467,6 +2282,7 @@ export type TenantSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   bankDetails?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  reminderDays?: boolean
 }, ExtArgs["result"]["tenant"]>
 
 export type TenantSelectScalar = {
@@ -1477,9 +2293,10 @@ export type TenantSelectScalar = {
   bankDetails?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  reminderDays?: boolean
 }
 
-export type TenantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "taxNumber" | "address" | "bankDetails" | "createdAt" | "updatedAt", ExtArgs["result"]["tenant"]>
+export type TenantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "taxNumber" | "address" | "bankDetails" | "createdAt" | "updatedAt" | "reminderDays", ExtArgs["result"]["tenant"]>
 export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | Prisma.Tenant$membershipsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.Tenant$auditLogsArgs<ExtArgs>
@@ -1490,6 +2307,10 @@ export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   invoiceLines?: boolean | Prisma.Tenant$invoiceLinesArgs<ExtArgs>
   payments?: boolean | Prisma.Tenant$paymentsArgs<ExtArgs>
   paymentAllocations?: boolean | Prisma.Tenant$paymentAllocationsArgs<ExtArgs>
+  recurringInvoices?: boolean | Prisma.Tenant$recurringInvoicesArgs<ExtArgs>
+  recurringRuns?: boolean | Prisma.Tenant$recurringRunsArgs<ExtArgs>
+  reminderLogs?: boolean | Prisma.Tenant$reminderLogsArgs<ExtArgs>
+  bankAccounts?: boolean | Prisma.Tenant$bankAccountsArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TenantIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1507,6 +2328,10 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     invoiceLines: Prisma.$InvoiceLinePayload<ExtArgs>[]
     payments: Prisma.$PaymentPayload<ExtArgs>[]
     paymentAllocations: Prisma.$PaymentAllocationPayload<ExtArgs>[]
+    recurringInvoices: Prisma.$RecurringInvoicePayload<ExtArgs>[]
+    recurringRuns: Prisma.$RecurringInvoiceRunPayload<ExtArgs>[]
+    reminderLogs: Prisma.$ReminderLogPayload<ExtArgs>[]
+    bankAccounts: Prisma.$BankAccountPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1516,6 +2341,7 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     bankDetails: runtime.JsonValue | null
     createdAt: Date
     updatedAt: Date
+    reminderDays: number[]
   }, ExtArgs["result"]["tenant"]>
   composites: {}
 }
@@ -1919,6 +2745,10 @@ export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.T
   invoiceLines<T extends Prisma.Tenant$invoiceLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$invoiceLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Tenant$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   paymentAllocations<T extends Prisma.Tenant$paymentAllocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$paymentAllocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recurringInvoices<T extends Prisma.Tenant$recurringInvoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$recurringInvoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecurringInvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recurringRuns<T extends Prisma.Tenant$recurringRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$recurringRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecurringInvoiceRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reminderLogs<T extends Prisma.Tenant$reminderLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$reminderLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReminderLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bankAccounts<T extends Prisma.Tenant$bankAccountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$bankAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1955,6 +2785,7 @@ export interface TenantFieldRefs {
   readonly bankDetails: Prisma.FieldRef<"Tenant", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Tenant", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Tenant", 'DateTime'>
+  readonly reminderDays: Prisma.FieldRef<"Tenant", 'Int[]'>
 }
     
 
@@ -2556,6 +3387,102 @@ export type Tenant$paymentAllocationsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.PaymentAllocationScalarFieldEnum | Prisma.PaymentAllocationScalarFieldEnum[]
+}
+
+/**
+ * Tenant.recurringInvoices
+ */
+export type Tenant$recurringInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RecurringInvoice
+   */
+  select?: Prisma.RecurringInvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RecurringInvoice
+   */
+  omit?: Prisma.RecurringInvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecurringInvoiceInclude<ExtArgs> | null
+  where?: Prisma.RecurringInvoiceWhereInput
+  orderBy?: Prisma.RecurringInvoiceOrderByWithRelationInput | Prisma.RecurringInvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.RecurringInvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RecurringInvoiceScalarFieldEnum | Prisma.RecurringInvoiceScalarFieldEnum[]
+}
+
+/**
+ * Tenant.recurringRuns
+ */
+export type Tenant$recurringRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RecurringInvoiceRun
+   */
+  select?: Prisma.RecurringInvoiceRunSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RecurringInvoiceRun
+   */
+  omit?: Prisma.RecurringInvoiceRunOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecurringInvoiceRunInclude<ExtArgs> | null
+  where?: Prisma.RecurringInvoiceRunWhereInput
+  orderBy?: Prisma.RecurringInvoiceRunOrderByWithRelationInput | Prisma.RecurringInvoiceRunOrderByWithRelationInput[]
+  cursor?: Prisma.RecurringInvoiceRunWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RecurringInvoiceRunScalarFieldEnum | Prisma.RecurringInvoiceRunScalarFieldEnum[]
+}
+
+/**
+ * Tenant.reminderLogs
+ */
+export type Tenant$reminderLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReminderLog
+   */
+  select?: Prisma.ReminderLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReminderLog
+   */
+  omit?: Prisma.ReminderLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReminderLogInclude<ExtArgs> | null
+  where?: Prisma.ReminderLogWhereInput
+  orderBy?: Prisma.ReminderLogOrderByWithRelationInput | Prisma.ReminderLogOrderByWithRelationInput[]
+  cursor?: Prisma.ReminderLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReminderLogScalarFieldEnum | Prisma.ReminderLogScalarFieldEnum[]
+}
+
+/**
+ * Tenant.bankAccounts
+ */
+export type Tenant$bankAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankAccount
+   */
+  select?: Prisma.BankAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankAccount
+   */
+  omit?: Prisma.BankAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankAccountInclude<ExtArgs> | null
+  where?: Prisma.BankAccountWhereInput
+  orderBy?: Prisma.BankAccountOrderByWithRelationInput | Prisma.BankAccountOrderByWithRelationInput[]
+  cursor?: Prisma.BankAccountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BankAccountScalarFieldEnum | Prisma.BankAccountScalarFieldEnum[]
 }
 
 /**

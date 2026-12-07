@@ -23,23 +23,42 @@ enum InvoiceStatus {
   VOID
 }
 
+enum RecurringFrequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
+}
+
+enum RecurringInvoiceStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
+  CANCELLED
+}
+
 model Tenant {
-  id             String          @id @default(uuid()) @db.Uuid
-  name           String
-  taxNumber      String?
-  address        Json?           @db.JsonB
-  bankDetails    Json?           @db.JsonB
-  createdAt      DateTime        @default(now())
-  updatedAt      DateTime        @updatedAt
-  memberships    Membership[]
-  auditLogs      AuditLog[]
-  refreshTokens  RefreshToken[]
-  customers      Customer[]
-  invoices       Invoice[]
-  invoiceCounter InvoiceCounter?
-  invoiceLines   InvoiceLine[]
+  id                 String                @id @default(uuid()) @db.Uuid
+  name               String
+  taxNumber          String?
+  address            Json?                 @db.JsonB
+  bankDetails        Json?                 @db.JsonB
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
+  memberships        Membership[]
+  auditLogs          AuditLog[]
+  refreshTokens      RefreshToken[]
+  customers          Customer[]
+  invoices           Invoice[]
+  invoiceCounter     InvoiceCounter?
+  invoiceLines       InvoiceLine[]
   payments           Payment[]
   paymentAllocations PaymentAllocation[]
+  reminderDays       Int[]                 @default([7, 1])
+  recurringInvoices  RecurringInvoice[]
+  recurringRuns      RecurringInvoiceRun[]
+  reminderLogs       ReminderLog[]
+  bankAccounts       BankAccount[]
 }
 
 model User {
@@ -103,21 +122,22 @@ model RefreshToken {
 }
 
 model Customer {
-  id             String    @id @default(uuid()) @db.Uuid
-  tenantId       String    @db.Uuid
-  name           String
-  email          String?
-  phone          String?
-  taxNumber      String?
-  billingAddress Json?     @db.JsonB
-  payerNames     String[]  @default([])
-  notes          String?
-  archivedAt     DateTime? @db.Timestamptz(3)
-  createdAt      DateTime  @default(now()) @db.Timestamptz(3)
-  updatedAt      DateTime  @updatedAt @db.Timestamptz(3)
-  tenant         Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
-  invoices       Invoice[]
-  payments       Payment[]
+  id                String             @id @default(uuid()) @db.Uuid
+  tenantId          String             @db.Uuid
+  name              String
+  email             String?
+  phone             String?
+  taxNumber         String?
+  billingAddress    Json?              @db.JsonB
+  payerNames        String[]           @default([])
+  notes             String?
+  archivedAt        DateTime?          @db.Timestamptz(3)
+  createdAt         DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime           @updatedAt @db.Timestamptz(3)
+  tenant            Tenant             @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  invoices          Invoice[]
+  payments          Payment[]
+  recurringInvoices RecurringInvoice[]
 
   @@unique([tenantId, id])
   @@index([tenantId, archivedAt, name])
@@ -132,26 +152,26 @@ model InvoiceCounter {
 }
 
 model Invoice {
-  id                 String        @id @default(uuid()) @db.Uuid
-  tenantId           String        @db.Uuid
-  customerId         String        @db.Uuid
+  id                 String              @id @default(uuid()) @db.Uuid
+  tenantId           String              @db.Uuid
+  customerId         String              @db.Uuid
   invoiceNumber      String
-  currency           String        @db.VarChar(3)
-  status             InvoiceStatus @default(DRAFT)
-  issueDate          DateTime      @default(now()) @db.Date
-  dueDate            DateTime      @db.Date
+  currency           String              @db.VarChar(3)
+  status             InvoiceStatus       @default(DRAFT)
+  issueDate          DateTime            @default(now()) @db.Date
+  dueDate            DateTime            @db.Date
   subtotalCents      Int
   discountTotalCents Int
   vatTotalCents      Int
   totalCents         Int
   outstandingCents   Int
   notes              String?
-  sentAt             DateTime?     @db.Timestamptz(3)
-  voidedAt           DateTime?     @db.Timestamptz(3)
-  createdAt          DateTime      @default(now()) @db.Timestamptz(3)
-  updatedAt          DateTime      @updatedAt @db.Timestamptz(3)
-  tenant             Tenant        @relation(fields: [tenantId], references: [id], onDelete: Restrict)
-  customer           Customer      @relation(fields: [tenantId, customerId], references: [tenantId, id], onDelete: Restrict)
+  sentAt             DateTime?           @db.Timestamptz(3)
+  voidedAt           DateTime?           @db.Timestamptz(3)
+  createdAt          DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime            @updatedAt @db.Timestamptz(3)
+  tenant             Tenant              @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  customer           Customer            @relation(fields: [tenantId, customerId], references: [tenantId, id], onDelete: Restrict)
   lines              InvoiceLine[]
   paymentAllocations PaymentAllocation[]
 
@@ -194,24 +214,24 @@ enum PaymentSource {
 }
 
 model Payment {
-  id              String              @id @default(uuid()) @db.Uuid
-  tenantId        String              @db.Uuid
-  customerId      String?             @db.Uuid
-  amountCents     Int
-  currency        String              @db.VarChar(3)
-  paymentDate     DateTime            @db.Date
-  reference       String?
-  notes           String?
-  source          PaymentSource       @default(MANUAL)
-  status          PaymentStatus       @default(ACTIVE)
-  reversedAt      DateTime?           @db.Timestamptz(3)
-  reversalReason  String?
-  createdAt       DateTime            @default(now()) @db.Timestamptz(3)
-  updatedAt       DateTime            @updatedAt @db.Timestamptz(3)
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @db.Uuid
+  customerId     String?       @db.Uuid
+  amountCents    Int
+  currency       String        @db.VarChar(3)
+  paymentDate    DateTime      @db.Date
+  reference      String?
+  notes          String?
+  source         PaymentSource @default(MANUAL)
+  status         PaymentStatus @default(ACTIVE)
+  reversedAt     DateTime?     @db.Timestamptz(3)
+  reversalReason String?
+  createdAt      DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime      @updatedAt @db.Timestamptz(3)
 
-  tenant          Tenant              @relation(fields: [tenantId], references: [id], onDelete: Restrict)
-  customer        Customer?           @relation(fields: [tenantId, customerId], references: [tenantId, id], onDelete: Restrict)
-  allocations     PaymentAllocation[]
+  tenant      Tenant              @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  customer    Customer?           @relation(fields: [tenantId, customerId], references: [tenantId, id], onDelete: Restrict)
+  allocations PaymentAllocation[]
 
   @@unique([tenantId, id])
   @@index([tenantId, paymentDate])
@@ -220,19 +240,90 @@ model Payment {
 }
 
 model PaymentAllocation {
-  id              String    @id @default(uuid()) @db.Uuid
-  tenantId        String    @db.Uuid
-  paymentId       String    @db.Uuid
-  invoiceId       String    @db.Uuid
-  amountCents     Int
-  createdAt       DateTime  @default(now()) @db.Timestamptz(3)
-  reversedAt      DateTime? @db.Timestamptz(3)
-  reversalReason  String?
+  id             String    @id @default(uuid()) @db.Uuid
+  tenantId       String    @db.Uuid
+  paymentId      String    @db.Uuid
+  invoiceId      String    @db.Uuid
+  amountCents    Int
+  createdAt      DateTime  @default(now()) @db.Timestamptz(3)
+  reversedAt     DateTime? @db.Timestamptz(3)
+  reversalReason String?
 
-  tenant          Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
-  payment         Payment   @relation(fields: [tenantId, paymentId], references: [tenantId, id], onDelete: Restrict)
-  invoice         Invoice   @relation(fields: [tenantId, invoiceId], references: [tenantId, id], onDelete: Restrict)
+  tenant  Tenant  @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  payment Payment @relation(fields: [tenantId, paymentId], references: [tenantId, id], onDelete: Restrict)
+  invoice Invoice @relation(fields: [tenantId, invoiceId], references: [tenantId, id], onDelete: Restrict)
 
   @@index([tenantId, paymentId])
   @@index([tenantId, invoiceId])
+}
+
+model RecurringInvoice {
+  id            String                 @id @default(uuid()) @db.Uuid
+  tenantId      String                 @db.Uuid
+  customerId    String                 @db.Uuid
+  name          String
+  currency      String                 @db.VarChar(3)
+  dueDays       Int                    @default(30)
+  frequency     RecurringFrequency
+  status        RecurringInvoiceStatus @default(ACTIVE)
+  templateLines Json                   @db.JsonB
+  notes         String?
+  nextRunAt     DateTime               @db.Timestamptz(3)
+  lastRunAt     DateTime?              @db.Timestamptz(3)
+  endAt         DateTime?              @db.Timestamptz(3)
+  createdAt     DateTime               @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime               @updatedAt @db.Timestamptz(3)
+
+  tenant   Tenant                @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  customer Customer              @relation(fields: [tenantId, customerId], references: [tenantId, id], onDelete: Restrict)
+  runs     RecurringInvoiceRun[]
+
+  @@unique([tenantId, id])
+  @@index([tenantId, status, nextRunAt])
+  @@index([tenantId, customerId])
+}
+
+model RecurringInvoiceRun {
+  id                 String   @id @default(uuid()) @db.Uuid
+  tenantId           String   @db.Uuid
+  recurringInvoiceId String   @db.Uuid
+  periodKey          String
+  invoiceId          String
+  createdAt          DateTime @default(now()) @db.Timestamptz(3)
+
+  tenant           Tenant           @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  recurringInvoice RecurringInvoice @relation(fields: [tenantId, recurringInvoiceId], references: [tenantId, id], onDelete: Restrict)
+
+  @@unique([tenantId, recurringInvoiceId, periodKey])
+  @@index([tenantId, recurringInvoiceId])
+}
+
+model ReminderLog {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @db.Uuid
+  invoiceId   String   @db.Uuid
+  scheduleKey String
+  sentAt      DateTime @default(now()) @db.Timestamptz(3)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@unique([tenantId, invoiceId, scheduleKey])
+  @@index([tenantId, invoiceId])
+}
+
+model BankAccount {
+  id                 String    @id @default(uuid()) @db.Uuid
+  tenantId           String    @db.Uuid
+  name               String
+  institution        String?
+  accountNumberLast4 String?   @db.VarChar(4)
+  currency           String    @db.VarChar(3)
+  archivedAt         DateTime? @db.Timestamptz(3)
+  createdAt          DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime  @updatedAt @db.Timestamptz(3)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@unique([tenantId, id])
+  @@index([tenantId, archivedAt])
 }

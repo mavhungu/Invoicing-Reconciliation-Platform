@@ -35,6 +35,8 @@ export class Shell {
     { label: 'Dashboard', path: '/dashboard', icon: 'dashboard', roles: ['owner', 'accountant', 'viewer'] },
     { label: 'Customers', path: '/customers', icon: 'customers', roles: ['owner', 'accountant', 'viewer'] },
     { label: 'Invoices', path: '/invoices', icon: 'invoices', roles: ['owner', 'accountant', 'viewer'] },
+    { label: 'Payments', path: '/payments', icon: 'invoices', roles: ['owner', 'accountant'] },
+    { label: 'Recurring', path: '/recurring-invoices', icon: 'reconciliation', roles: ['owner', 'accountant'] },
     { label: 'Reconciliation', path: '/reconciliation', icon: 'reconciliation', roles: ['owner', 'accountant', 'viewer'] },
     { label: 'Settings', path: '/settings', icon: 'settings', roles: ['owner'] },
   ];

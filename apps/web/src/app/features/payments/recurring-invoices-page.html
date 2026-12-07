@@ -1,0 +1,114 @@
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Scheduled billing</p>
+    <h1>Recurring invoices</h1>
+  </div>
+</header>
+
+@if (message()) {
+<p class="message" role="alert">{{ message() }}</p>
+}
+
+<div class="recurring-grid">
+  <section class="panel">
+    <h2>Create schedule</h2>
+    <div class="form-grid">
+      <label>
+        Customer
+        <select [(ngModel)]="customerId">
+          <option value="">Select customer</option>
+          @for (customer of customers(); track customer.id) {
+          <option [value]="customer.id">{{ customer.name }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Schedule name
+        <input type="text" maxlength="200" [(ngModel)]="name" />
+      </label>
+      <label>
+        Currency
+        <input type="text" maxlength="3" [(ngModel)]="currency" />
+      </label>
+      <label>
+        Frequency
+        <select [(ngModel)]="frequency">
+          <option value="DAILY">Daily</option>
+          <option value="WEEKLY">Weekly</option>
+          <option value="MONTHLY">Monthly</option>
+          <option value="YEARLY">Yearly</option>
+        </select>
+      </label>
+      <label>
+        First run
+        <input type="date" [(ngModel)]="nextRunAt" />
+      </label>
+      <label>
+        End date (optional)
+        <input type="date" [(ngModel)]="endAt" />
+      </label>
+      <label>
+        Payment due in (days)
+        <input type="number" min="0" max="365" [(ngModel)]="dueDays" />
+      </label>
+    </div>
+
+    <h3>Line item</h3>
+    <div class="form-grid">
+      <label>
+        Description
+        <input type="text" maxlength="500" [(ngModel)]="line().description" />
+      </label>
+      <label>
+        Quantity (milli)
+        <input type="number" min="1" [(ngModel)]="line().quantityMilli" />
+      </label>
+      <label>
+        Unit price (cents)
+        <input type="number" min="1" [(ngModel)]="line().unitPriceCents" />
+      </label>
+      <label>
+        Discount (cents)
+        <input type="number" min="0" [(ngModel)]="line().discountCents" />
+      </label>
+      <label>
+        VAT (basis points)
+        <input type="number" min="0" max="10000" [(ngModel)]="line().vatRateBasisPoints" />
+      </label>
+    </div>
+    <label>
+      Notes
+      <textarea maxlength="2000" [(ngModel)]="notes"></textarea>
+    </label>
+    <button type="button" class="primary-button" [disabled]="busy()" (click)="create()">
+      Create recurring invoice
+    </button>
+  </section>
+
+  <section class="panel">
+    <h2>Schedules</h2>
+    @if (recurring().length) {
+    @for (item of recurring(); track item.id) {
+    <article class="recurring-row">
+      <div>
+        <strong>{{ item.name }}</strong>
+        <p>{{ item.customer.name }} · {{ item.frequency }}</p>
+        <p>Next run {{ item.nextRunAt | date: 'mediumDate' : 'UTC' }}</p>
+      </div>
+      <span [attr.data-status]="item.status">{{ item.status }}</span>
+      @if (item.status === 'ACTIVE') {
+      <button type="button" class="secondary-button" [disabled]="busy()" (click)="updateStatus(item, 'PAUSED')">
+        Pause
+      </button>
+      } @if (item.status === 'PAUSED') {
+      <button type="button" class="primary-button" [disabled]="busy()" (click)="updateStatus(item, 'ACTIVE')">
+        Resume
+      </button>
+      }
+    </article>
+    }
+    } @else {
+    <p>No recurring invoices have been created.</p>
+    }
+  </section>
+</div>

@@ -1,0 +1,85 @@
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Money received</p>
+    <h1>Payments</h1>
+  </div>
+</header>
+
+@if (message()) {
+<p class="message" role="alert">{{ message() }}</p>
+}
+
+<div class="payments-grid">
+  <section class="panel">
+    <h2>Record payment</h2>
+    <div class="form-grid">
+      <label>
+        Payment date
+        <input type="date" [(ngModel)]="paymentDate" />
+      </label>
+      <label>
+        Currency
+        <input type="text" maxlength="3" [(ngModel)]="currency" />
+      </label>
+      <label>
+        Amount (cents)
+        <input type="number" min="1" [(ngModel)]="amountCents" />
+      </label>
+      <label>
+        Reference
+        <input type="text" maxlength="200" [(ngModel)]="reference" />
+      </label>
+    </div>
+    <label>
+      Notes
+      <textarea maxlength="2000" [(ngModel)]="notes"></textarea>
+    </label>
+
+    <h3>Allocations</h3>
+    @for (row of allocations(); track $index) {
+    <div class="allocation-row">
+      <select [(ngModel)]="row.invoiceId">
+        <option value="">Select invoice</option>
+        @for (invoice of invoices(); track invoice.id) {
+        <option [value]="invoice.id">
+          {{ invoice.invoiceNumber }} - {{ invoice.customer.name }}
+        </option>
+        }
+      </select>
+      <input type="number" min="1" placeholder="Cents" [(ngModel)]="row.amountCents" />
+      <button type="button" class="secondary-button" (click)="removeAllocation($index)">
+        Remove
+      </button>
+    </div>
+    }
+    <div class="actions">
+      <button type="button" class="secondary-button" (click)="addAllocation()">Add invoice</button>
+      <button type="button" class="primary-button" [disabled]="busy()" (click)="recordPayment()">
+        Record payment
+      </button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Payment history</h2>
+    @if (payments().length) {
+    @for (payment of payments(); track payment.id) {
+    <article class="payment-row">
+      <div>
+        <strong>{{ payment.amountCents / 100 | currency: payment.currency }}</strong>
+        <p>{{ payment.paymentDate | date: 'mediumDate' : 'UTC' }}</p>
+        @if (payment.reference) { <p>{{ payment.reference }}</p> }
+      </div>
+      <span [attr.data-status]="payment.status">{{ payment.status }}</span>
+      @if (payment.status === 'ACTIVE') {
+      <button type="button" class="danger-button" [disabled]="busy()" (click)="reversePayment(payment)">
+        Reverse
+      </button>
+      }
+    </article>
+    }
+    } @else {
+    <p>No payments have been recorded.</p>
+    }
+  </section>
+</div>

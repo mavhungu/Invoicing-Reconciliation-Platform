@@ -94,3 +94,23 @@ export type Payment = Prisma.PaymentModel
  * 
  */
 export type PaymentAllocation = Prisma.PaymentAllocationModel
+/**
+ * Model RecurringInvoice
+ * 
+ */
+export type RecurringInvoice = Prisma.RecurringInvoiceModel
+/**
+ * Model RecurringInvoiceRun
+ * 
+ */
+export type RecurringInvoiceRun = Prisma.RecurringInvoiceRunModel
+/**
+ * Model ReminderLog
+ * 
+ */
+export type ReminderLog = Prisma.ReminderLogModel
+/**
+ * Model BankAccount
+ * 
+ */
+export type BankAccount = Prisma.BankAccountModel

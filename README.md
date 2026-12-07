@@ -104,6 +104,14 @@ Phase 2 intentionally carries the following work into Phase 3:
 - recurring invoice generation;
 - reminder email scheduling.
 
+## Phase 3: payments and automation
+
+The Phase 3 API supports manual payments and many-to-many payment allocations. Allocation totals are validated against both the payment and each invoice outstanding balance inside a serializable Prisma transaction. Successful allocations recalculate invoice outstanding amounts and statuses atomically; reversing a payment reverses all active allocations, restores invoice balances, and writes audit entries.
+
+BullMQ workers scan recurring invoice templates and overdue invoices through Redis. Configure `REDIS_URL` to enable workers. Recurring run and reminder logs provide idempotency keys, workers retry failures with exponential backoff, and failed jobs remain in the failed queue for operational inspection. Tenant reminder days are stored on `Tenant` as integers (days before or after invoice due dates) and recurring invoices support month-end-safe date advancement.
+
+The Angular `/payments` screen records payments, supports multiple invoice allocations, shows payment history, and reverses active payments. The `/recurring-invoices` screen creates schedules, lists generated runs, and pauses or resumes templates. Bank accounts and recurring invoice APIs are available under `/api/bank-accounts` and `/api/recurring-invoices`.
+
 ### Phase 2 implementation notes
 
 **Schema and payment design:** `Customer`, `Invoice`, and `InvoiceLine` all carry `tenantId`, tenant indexes, and composite relations. Customers are soft-archived through `archivedAt`. `Invoice.outstandingCents` is the remaining amount; active `PaymentAllocation` rows in Phase 3 will reduce it, and reversing an allocation will restore it rather than deleting financial history. Voiding an invoice sets `voidedAt`, leaves the invoice and lines intact, and writes an audit entry.

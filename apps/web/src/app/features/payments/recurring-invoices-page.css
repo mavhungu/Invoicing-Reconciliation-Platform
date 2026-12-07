@@ -1,0 +1,53 @@
+:host { display: block; }
+.page-header h1,
+.panel h2,
+.panel h3 { margin: 0; }
+.eyebrow { color: #697386; margin: 0 0 0.35rem; }
+.message { color: #1f2937; }
+.recurring-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.75fr);
+  gap: 1rem;
+}
+.panel {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+label { display: grid; gap: 0.35rem; }
+input, select, textarea {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 0.65rem;
+  box-sizing: border-box;
+}
+textarea { min-height: 72px; width: 100%; }
+.recurring-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 1px solid #edf0f4;
+  padding: 0.75rem 0;
+}
+.recurring-row p { margin: 0.2rem 0; }
+.primary-button,
+.secondary-button {
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  cursor: pointer;
+}
+.primary-button { border: 0; background: #172033; color: #fff; }
+.secondary-button { border: 1px solid #d1d5db; background: #fff; }
+@media (max-width: 900px) {
+  .recurring-grid,
+  .form-grid { grid-template-columns: 1fr; }
+  .recurring-row { grid-template-columns: 1fr; }
+}

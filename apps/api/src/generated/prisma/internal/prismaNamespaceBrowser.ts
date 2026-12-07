@@ -61,7 +61,11 @@ export const ModelName = {
   Invoice: 'Invoice',
   InvoiceLine: 'InvoiceLine',
   Payment: 'Payment',
-  PaymentAllocation: 'PaymentAllocation'
+  PaymentAllocation: 'PaymentAllocation',
+  RecurringInvoice: 'RecurringInvoice',
+  RecurringInvoiceRun: 'RecurringInvoiceRun',
+  ReminderLog: 'ReminderLog',
+  BankAccount: 'BankAccount'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -87,7 +91,8 @@ export const TenantScalarFieldEnum = {
   address: 'address',
   bankDetails: 'bankDetails',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  reminderDays: 'reminderDays'
 } as const
 
 export type TenantScalarFieldEnum = (typeof TenantScalarFieldEnum)[keyof typeof TenantScalarFieldEnum]
@@ -251,6 +256,65 @@ export const PaymentAllocationScalarFieldEnum = {
 export type PaymentAllocationScalarFieldEnum = (typeof PaymentAllocationScalarFieldEnum)[keyof typeof PaymentAllocationScalarFieldEnum]
 
 
+export const RecurringInvoiceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  customerId: 'customerId',
+  name: 'name',
+  currency: 'currency',
+  dueDays: 'dueDays',
+  frequency: 'frequency',
+  status: 'status',
+  templateLines: 'templateLines',
+  notes: 'notes',
+  nextRunAt: 'nextRunAt',
+  lastRunAt: 'lastRunAt',
+  endAt: 'endAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RecurringInvoiceScalarFieldEnum = (typeof RecurringInvoiceScalarFieldEnum)[keyof typeof RecurringInvoiceScalarFieldEnum]
+
+
+export const RecurringInvoiceRunScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  recurringInvoiceId: 'recurringInvoiceId',
+  periodKey: 'periodKey',
+  invoiceId: 'invoiceId',
+  createdAt: 'createdAt'
+} as const
+
+export type RecurringInvoiceRunScalarFieldEnum = (typeof RecurringInvoiceRunScalarFieldEnum)[keyof typeof RecurringInvoiceRunScalarFieldEnum]
+
+
+export const ReminderLogScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  invoiceId: 'invoiceId',
+  scheduleKey: 'scheduleKey',
+  sentAt: 'sentAt'
+} as const
+
+export type ReminderLogScalarFieldEnum = (typeof ReminderLogScalarFieldEnum)[keyof typeof ReminderLogScalarFieldEnum]
+
+
+export const BankAccountScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  institution: 'institution',
+  accountNumberLast4: 'accountNumberLast4',
+  currency: 'currency',
+  archivedAt: 'archivedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BankAccountScalarFieldEnum = (typeof BankAccountScalarFieldEnum)[keyof typeof BankAccountScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -265,6 +329,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
